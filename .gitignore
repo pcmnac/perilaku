@@ -16,3 +16,9 @@ target
 .classpath
 .project
 .settings
+
+# Keep the Maven wrapper jar (it is verified by wrapperSha256Sum in .mvn/wrapper/maven-wrapper.properties).
+!.mvn/wrapper/maven-wrapper.jar
+.idea/
+.vscode/
+.env*
