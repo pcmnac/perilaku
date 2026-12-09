@@ -9,4 +9,4 @@ Do not open a public issue for a security problem. You will get a reply as soon 
 
 ## Supported versions
 
-Only the latest commit on `master` receives fixes. No version has been released to Maven Central.
+Only the latest commit on `main` receives fixes. No version has been released to Maven Central.
