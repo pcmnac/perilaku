@@ -28,6 +28,7 @@ Java 17+ library, Maven, Apache 2.0. Not published to Maven Central. Companion: 
 - GitHub Actions are pinned by full commit SHA with a `# vX.Y.Z` comment. Dependabot commits start with the `⬆️` prefix.
 
 ## Docs
+- `integration-tests/jpa` is a separate Maven project (Hibernate + H2), built by the `jpa` CI job after installing the library.
 - `benchmarks/` is a separate Maven project (JMH); run `benchmarks/run.sh`. It is not part of the build or CI.
 - Add user-visible changes to `CHANGELOG.md`.
 - `examples/shop` is a separate Maven project (built by the `examples` CI job after installing the library).
