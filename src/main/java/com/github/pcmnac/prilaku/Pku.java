@@ -53,7 +53,16 @@ public class Pku {
     registry().register(domainClass, behaviorInterfaceType, behaviorImplementationType);
   }
 
+  /** Scans a package; needs the optional reflections dependency. */
   public static void registerAnnotated(String packageName) {
     registry().registerAnnotated(packageName);
+  }
+
+  public static void registerAll(Class<?>... behaviorImplementations) {
+    registry().registerAll(behaviorImplementations);
+  }
+
+  public static void registerModules() {
+    registry().registerModules();
   }
 }
