@@ -1,0 +1,14 @@
+# Architecture decision records
+
+Short records of decisions that shape this repo. Format (MADR-lite): Title, Status, Context, Decision, Consequences.
+
+| ADR | Title |
+| --- | --- |
+| [0001](./0001-exact-versions-and-enforcer.md) | Exact versions, Maven enforcer and a checksummed wrapper |
+| [0002](./0002-java-21-baseline.md) | Java 21 baseline and reflections 0.10.2 |
+| [0003](./0003-formatting-and-static-analysis-in-verify.md) | Spotless and SpotBugs run in verify |
+| [0004](./0004-ci-and-security-scanning.md) | CI, CodeQL, dependency review and SHA-pinned actions |
+
+## Adding one
+Copy the last file, use the next number and a short kebab-case name, set `Status` (`Proposed`, `Accepted`, `Superseded by NNNN`),
+date it, and add a row above. Do not rewrite an accepted ADR; write a new one that supersedes it.
