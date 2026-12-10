@@ -54,5 +54,5 @@ Define your own `BehaviorRegistry` or `InstanceProvider` bean and the auto-confi
 
 ## Tested
 
-Six tests with `ApplicationContextRunner` and a real `SpringApplication`, on Spring Boot 4.2.0. Web applications and other Boot versions
-are not covered yet.
+Spring Boot 4.2.0 (the build version), 4.1.3 and 4.0.10 (CI legs), on Java 17 and 21, with `ApplicationContextRunner`, a real
+`SpringApplication` and a servlet application that answers HTTP requests. Spring Boot 3.x is not supported: the starter targets 4.x.
