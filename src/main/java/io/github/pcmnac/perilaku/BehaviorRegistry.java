@@ -1,9 +1,9 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
-import com.github.pcmnac.perilaku.annotation.Behavior;
-import com.github.pcmnac.perilaku.annotation.BehaviorOf;
-import com.github.pcmnac.perilaku.annotation.Domain;
-import com.github.pcmnac.perilaku.provider.InstanceProvider;
+import io.github.pcmnac.perilaku.annotation.Behavior;
+import io.github.pcmnac.perilaku.annotation.BehaviorOf;
+import io.github.pcmnac.perilaku.annotation.Domain;
+import io.github.pcmnac.perilaku.provider.InstanceProvider;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.lang.reflect.Field;

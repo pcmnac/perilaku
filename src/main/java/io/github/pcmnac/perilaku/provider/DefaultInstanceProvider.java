@@ -1,4 +1,4 @@
-package com.github.pcmnac.perilaku.provider;
+package io.github.pcmnac.perilaku.provider;
 
 import java.lang.reflect.Constructor;
 

@@ -2,10 +2,10 @@
 
 Perilaku: "an attempt to use real OO in layered Java projects". Domain objects get behaviors: an interface annotated `@Behavior`, an
 implementation annotated `@BehaviorOf(DomainClass)`, and `$(domainObject).get(Behavior.class)` returns an instance bound to the object.
-Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `pcmnac/perilaku-cdi-provider` (depends on this one).
+Java 17+ library, Maven, Apache 2.0. Not published to Maven Central. Companion: `pcmnac/perilaku-cdi-provider` (depends on this one).
 
 ## Layout
-- `src/main/java/com/github/pcmnac/perilaku/BehaviorRegistry.java` thread-safe registry and lookup (one per context); `Perilaku.java` static facade over a default registry (`$` helper, `Enhanced` wrapper); `BehaviorException`.
+- `src/main/java/io/github/pcmnac/perilaku/BehaviorRegistry.java` thread-safe registry and lookup (one per context); `Perilaku.java` static facade over a default registry (`$` helper, `Enhanced` wrapper); `BehaviorException`.
 - `BehaviorModule` (ServiceLoader registration), `ClasspathScanner` (the only user of the optional `org.reflections`).
 - `annotation/` `@Behavior`, `@BehaviorOf`, `@Domain`. `provider/` `InstanceProvider` (extension point, found via `ServiceLoader`) and `DefaultInstanceProvider`.
 - `src/test/java/` JUnit 5 + AssertJ tests. `.mvn/wrapper/` Maven wrapper with checksums.
@@ -18,7 +18,7 @@ Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `
 - `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
 - `./mvnw spotless:apply` format sources (google-java-format)
 - `./mvnw -B -ntp install` install into the local Maven repository (needed by `perilaku-cdi-provider`)
-- Needs JDK 21; use the wrapper, not a system Maven.
+- Needs JDK 17 or newer (CI runs 17 and 21); use the wrapper, not a system Maven.
 
 ## Conventions
 - Every dependency and plugin has an exact version (properties in `pom.xml`). No ranges, `SNAPSHOT`, `LATEST` or `RELEASE`;

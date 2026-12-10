@@ -1,4 +1,4 @@
-package com.github.pcmnac.perilaku.annotation;
+package io.github.pcmnac.perilaku.annotation;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

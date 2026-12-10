@@ -1,4 +1,4 @@
-package com.github.pcmnac.perilaku.provider;
+package io.github.pcmnac.perilaku.provider;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;

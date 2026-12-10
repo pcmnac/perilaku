@@ -1,7 +1,7 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
-import com.github.pcmnac.perilaku.provider.DefaultInstanceProvider;
-import com.github.pcmnac.perilaku.provider.InstanceProvider;
+import io.github.pcmnac.perilaku.provider.DefaultInstanceProvider;
+import io.github.pcmnac.perilaku.provider.InstanceProvider;
 import java.util.ServiceLoader;
 
 /**

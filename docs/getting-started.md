@@ -1,6 +1,6 @@
 # Getting started
 
-You need Java 21+. perilaku is not on Maven Central, so install it locally first (see the [README](https://github.com/pcmnac/perilaku#install)).
+You need Java 17+. perilaku is not on Maven Central, so install it locally first (see the [README](https://github.com/pcmnac/perilaku#install)).
 
 ## 1. A domain class
 
@@ -90,7 +90,7 @@ If one registry per process is enough, `Perilaku` wraps a default one and offers
 
 ```java
 // Perilaku is a process-wide facade over one default registry.
-com.github.pcmnac.perilaku.Perilaku.registerAll(StandardPricing.class);
+io.github.pcmnac.perilaku.Perilaku.registerAll(StandardPricing.class);
 long total = $(new Order(List.of(100L, 200L))).get(Pricing.class).totalCents(); // 300
 ```
 

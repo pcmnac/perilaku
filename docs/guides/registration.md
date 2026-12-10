@@ -25,7 +25,7 @@ public static class ShopModule implements BehaviorModule {
 }
 ```
 
-List it in `META-INF/services/com.github.pcmnac.perilaku.BehaviorModule`:
+List it in `META-INF/services/io.github.pcmnac.perilaku.BehaviorModule`:
 
 ```
 com.example.shop.ShopModule

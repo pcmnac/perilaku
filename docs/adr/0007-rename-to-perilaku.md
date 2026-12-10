@@ -8,8 +8,8 @@ The project was named *prilaku* in 2016 after looking up "behavior" in Google Tr
 *perilaku*; the old name was most likely a translation slip. The artifact was never published, so there are no consumers to migrate.
 
 ## Decision
-Rename everything: the repository (`pcmnac/perilaku`), the Maven artifact (`com.github.pcmnac:perilaku`), the package
-(`com.github.pcmnac.perilaku`), the `ServiceLoader` service names, and the static facade `Pku` to `Perilaku`. The companion is now
+Rename everything: the repository (`pcmnac/perilaku`), the Maven artifact (`io.github.pcmnac:perilaku`), the package
+(`io.github.pcmnac.perilaku`), the `ServiceLoader` service names, and the static facade `Pku` to `Perilaku`. The companion is now
 `perilaku-cdi-provider`. Earlier ADRs keep their text with the new name applied; they describe decisions, not history of names.
 
 ## Consequences
