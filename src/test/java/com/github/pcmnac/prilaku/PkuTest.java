@@ -169,15 +169,15 @@ class PkuTest {
   @Test
   void failsWhenTheBehaviorHasNoImplementation() {
     assertThatThrownBy(() -> $(new Account()).get(Unimplemented.class))
-        .isInstanceOf(RuntimeException.class)
-        .hasRootCauseMessage("No implementations found for behavior: " + Unimplemented.class);
+        .isInstanceOf(BehaviorException.class)
+        .hasMessage("No implementations found for behavior: " + Unimplemented.class);
   }
 
   @Test
   void failsWhenTheBehaviorHasNoImplementationForTheDomainType() {
     assertThatThrownBy(() -> $(new Customer()).get(Printer.class))
-        .isInstanceOf(RuntimeException.class)
-        .hasRootCauseMessage(
+        .isInstanceOf(BehaviorException.class)
+        .hasMessage(
             "No implementation found for domain: "
                 + Customer.class
                 + " and behavior: "

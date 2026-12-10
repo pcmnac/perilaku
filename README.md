@@ -7,6 +7,9 @@ Prilaku keeps the domain object as the subject and attaches **behaviors** to it:
 implementation is registered for a domain class, and `$(domainObject).get(Behavior.class)` returns an instance of that
 implementation already bound to the domain object.
 
+> **Status: experiment.** This is a design experiment from 2016, kept working and documented but with no plans to publish it
+> to Maven Central or to grow it into a framework. Use it to read, learn from or fork.
+
 [![CI](https://github.com/pcmnac/prilaku/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/prilaku/actions/workflows/ci.yml)
 
 ## Requirements
@@ -22,7 +25,7 @@ No version has been published to Maven Central or any other registry. The coordi
 <dependency>
   <groupId>com.github.pcmnac</groupId>
   <artifactId>prilaku</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -113,11 +116,15 @@ google-java-format) and runs SpotBugs. Format the sources with `./mvnw spotless:
 
 ## Project layout
 
-- `Pku`: static entry point (registry, lookup, `$` helper and the `Enhanced` wrapper).
+- `BehaviorRegistry`: the registry and lookup; `BehaviorException`: its failure type.
+- `Pku`: static facade over a default registry (`$` helper and the `Enhanced` wrapper).
 - `annotation/`: `@Behavior`, `@BehaviorOf`, `@Domain`.
 - `provider/`: the `InstanceProvider` extension point and `DefaultInstanceProvider`.
 
-The registry is static and process-wide: register at start-up, before the first `get`.
+`Pku` is a convenience facade over one process-wide `BehaviorRegistry`. When you need isolation (tests, several contexts) create
+your own: `new BehaviorRegistry(new DefaultInstanceProvider())`, then `register(...)`, `registerAll(Impl.class, ...)` (no classpath
+scanning) or `registerAnnotated("com.example")`, and `get(domainObject, Behavior.class)`. A registry is thread-safe, and a missing
+or failing behavior raises `BehaviorException`.
 
 ## Supply-chain protections
 
