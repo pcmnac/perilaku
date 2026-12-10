@@ -113,8 +113,8 @@ For contributors: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) 
 
 ## The name
 
-The origin of the name is not recorded in the repository and the author no longer remembers it. It most likely comes from
-*perilaku*, the Indonesian and Malay word for "behavior", which is exactly what the library is about.
+The author picked the name in 2016 by looking up the word "behavior" in Google Translate. The translation is not recorded, but
+*prilaku* matches *perilaku*, the Indonesian and Malay word for "behavior", which is exactly what the library is about.
 
 ## Security and supply chain
 
