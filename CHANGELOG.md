@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow
+[Semantic Versioning](https://semver.org/). Nothing has been published yet, so every version below is a development build.
+
+## [Unreleased]
+
+## [0.2.0] - development
+
+### Added
+- `BehaviorRegistry`: instance-based, thread-safe registry; `Perilaku` (the former `Pku`) is now a facade over a default one.
+- Behaviors registered for interfaces apply to every implementer, records included.
+- Constructor injection of the domain object; `find`, `supports`, `registerAll`, `BehaviorModule` (`ServiceLoader` registration).
+- `BehaviorException` for missing behaviors and instantiation failures.
+- Documentation site (MkDocs Material), architecture diagrams, tested examples, JMH benchmarks in `benchmarks/`.
+
+### Changed
+- Renamed from *prilaku* to *perilaku*; group id and package `io.github.pcmnac`; Java 17 baseline.
+- `org.reflections` is optional and only used by `registerAnnotated`; the core has no runtime dependencies.
+
+### Fixed
+- Race on the first registration of a behavior; `@Domain` field lookup is cached; constructor lookup is cached.

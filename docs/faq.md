@@ -3,9 +3,18 @@
 **Is it thread-safe?** The registry is: you can register and query from several threads. Behavior instances are created per call;
 whether *your* behavior is thread-safe depends on what it does, but a fresh instance is not shared.
 
-**What does a `get` cost?** One map lookup per class in the hierarchy, one instance creation (a constructor call, plus a reflective
-field write per `@Domain` field; the fields are cached per class). Not measured formally; do not call it in a hot loop without
-measuring for your case.
+**What does a `get` cost?** Tens of nanoseconds. Measured with JMH (`benchmarks/`, one fork, 5 measured iterations) on a shared 4-core
+laptop with JDK 25, after caching constructor lookups:
+
+| Benchmark | Time per call |
+|---|---|
+| `get` with constructor injection | about 45 ns |
+| `get` with a `@Domain` field | about 57 ns |
+| `get`, implementation two superclasses up | about 63 ns |
+
+A plain `new` is under 1 ns (the JIT removes it), so treat the table as the price of one lookup, one instance creation and a reflective
+write, not as a comparison with `new`. Two runs of the same code differed by more than 20% on that machine, so read these as an order of
+magnitude, and run `benchmarks/run.sh` on your own hardware. Even at 100 ns a call, a million calls cost 0.1 s.
 
 **Why is the behavior a new object every time?** So it can hold the domain object without sharing state. If you need caching,
 cache the result in your code.
