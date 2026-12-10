@@ -5,7 +5,7 @@ implementation annotated `@BehaviorOf(DomainClass)`, and `$(domainObject).get(Be
 Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `pcmnac/prilaku-cdi-provider` (depends on this one).
 
 ## Layout
-- `src/main/java/com/github/pcmnac/prilaku/Pku.java` static entry point: registry, lookup, `$` helper, `Enhanced` wrapper.
+- `src/main/java/com/github/pcmnac/prilaku/BehaviorRegistry.java` thread-safe registry and lookup (one per context); `Pku.java` static facade over a default registry (`$` helper, `Enhanced` wrapper); `BehaviorException`.
 - `annotation/` `@Behavior`, `@BehaviorOf`, `@Domain`. `provider/` `InstanceProvider` (extension point, found via `ServiceLoader`) and `DefaultInstanceProvider`.
 - `src/test/java/` JUnit 5 + AssertJ tests. `.mvn/wrapper/` Maven wrapper with checksums.
 - `.github/workflows/` CI (`ci.yml`) and CodeQL (`codeql.yml`). `docs/adr/` decisions.
@@ -20,7 +20,7 @@ Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `
 - Every dependency and plugin has an exact version (properties in `pom.xml`). No ranges, `SNAPSHOT`, `LATEST` or `RELEASE`;
   `maven-enforcer-plugin` fails the build on them, and on dependency convergence problems.
 - The Maven wrapper is pinned with `distributionSha256Sum` and `wrapperSha256Sum`; update them with the wrapper version.
-- Keep the public API (`Pku`, `Pku.Enhanced`, annotations, `InstanceProvider`) stable; logging goes through `System.Logger`.
+- Keep the public API (`Pku`, `Pku.Enhanced`, `BehaviorRegistry`, annotations, `InstanceProvider`) stable; logging goes through `System.Logger`.
 - GitHub Actions are pinned by full commit SHA with a `# vX.Y.Z` comment. Dependabot commits start with the `⬆️` prefix.
 
 ## Do not
