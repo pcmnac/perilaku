@@ -130,6 +130,10 @@ The registry is static and process-wide: register at start-up, before the first 
   requests. Dependabot (Maven and GitHub Actions, weekly, 3-day cooldown) proposes the updates.
 - Nothing is published or deployed by the workflows.
 
+## Documentation
+
+[AGENTS.md](AGENTS.md) (for coding agents), [docs/adr](docs/adr/README.md) (decisions), [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Security
 
 See [SECURITY.md](SECURITY.md).
