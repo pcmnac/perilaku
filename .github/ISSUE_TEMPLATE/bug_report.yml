@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as the documentation says
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got. A minimal registry, domain class and behavior that reproduce it is ideal.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: perilaku version
+      placeholder: e.g. 0.2.0 or a commit
+    validations:
+      required: true
+  - type: input
+    id: java
+    attributes:
+      label: Java version and vendor
+      placeholder: e.g. Temurin 21
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Stack trace or logs
+      render: text
