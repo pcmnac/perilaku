@@ -1,13 +1,13 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
-import static com.github.pcmnac.perilaku.Perilaku.$;
+import static io.github.pcmnac.perilaku.Perilaku.$;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.github.pcmnac.perilaku.Perilaku.Enhanced;
-import com.github.pcmnac.perilaku.annotation.Behavior;
-import com.github.pcmnac.perilaku.annotation.BehaviorOf;
-import com.github.pcmnac.perilaku.annotation.Domain;
+import io.github.pcmnac.perilaku.Perilaku.Enhanced;
+import io.github.pcmnac.perilaku.annotation.Behavior;
+import io.github.pcmnac.perilaku.annotation.BehaviorOf;
+import io.github.pcmnac.perilaku.annotation.Domain;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -105,7 +105,7 @@ class PerilakuTest {
 
   @BeforeAll
   static void registerAnnotatedBehaviors() {
-    Perilaku.registerAnnotated("com.github.pcmnac.perilaku");
+    Perilaku.registerAnnotated("io.github.pcmnac.perilaku");
   }
 
   private static Account account(Account account, String number, double amount) {

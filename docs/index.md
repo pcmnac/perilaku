@@ -60,7 +60,7 @@ long a = registry.get(standard, Pricing.class).totalCents(); // 3500
 long b = registry.get(express, Pricing.class).totalCents(); // 5000 (ExpressPricing wins)
 ```
 
-Everything above is compiled and run by the test suite ([`ExamplesTest`](https://github.com/pcmnac/perilaku/blob/main/src/test/java/com/github/pcmnac/perilaku/examples/ExamplesTest.java)).
+Everything above is compiled and run by the test suite ([`ExamplesTest`](https://github.com/pcmnac/perilaku/blob/main/src/test/java/io/github/pcmnac/perilaku/examples/ExamplesTest.java)).
 
 ## Why
 
@@ -70,7 +70,7 @@ Perilaku puts the rule next to the thing it is about, without making the domain 
 - **One capability per interface.** `Pricing`, `Shipping`, `Invoice` are separate behaviors, each in its own class.
 - **Polymorphism where you want it.** A behavior registered for `Order` also serves `ExpressOrder`, unless `ExpressOrder` has its own.
 - **Works on classes, interfaces and records.** Register for an interface and every implementer gets it.
-- **No framework.** Zero runtime dependencies, Java 21, plain reflection. Behaviors are ordinary classes you can unit test.
+- **No framework.** Zero runtime dependencies, Java 17+, plain reflection. Behaviors are ordinary classes you can unit test.
 - **Pluggable construction.** Instances come from an `InstanceProvider`; the companion
   [`perilaku-cdi-provider`](https://github.com/pcmnac/perilaku-cdi-provider) builds them with CDI so behaviors can `@Inject`.
 
@@ -86,13 +86,13 @@ cd perilaku
 
 ```xml
 <dependency>
-  <groupId>com.github.pcmnac</groupId>
+  <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku</artifactId>
   <version>0.2.0</version>
 </dependency>
 ```
 
-Java 21 or newer. Maven is not needed: use the wrapper.
+Java 17 or newer. Maven is not needed: use the wrapper.
 
 ## Documentation
 

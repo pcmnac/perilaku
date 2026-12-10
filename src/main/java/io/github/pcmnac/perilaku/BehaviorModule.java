@@ -1,8 +1,8 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
 /**
  * Registers behaviors without classpath scanning. List implementations in {@code
- * META-INF/services/com.github.pcmnac.perilaku.BehaviorModule} and call {@link
+ * META-INF/services/io.github.pcmnac.perilaku.BehaviorModule} and call {@link
  * BehaviorRegistry#registerModules()}.
  */
 public interface BehaviorModule {

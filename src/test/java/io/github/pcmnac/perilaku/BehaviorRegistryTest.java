@@ -1,12 +1,12 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.github.pcmnac.perilaku.annotation.Behavior;
-import com.github.pcmnac.perilaku.annotation.BehaviorOf;
-import com.github.pcmnac.perilaku.annotation.Domain;
-import com.github.pcmnac.perilaku.provider.DefaultInstanceProvider;
+import io.github.pcmnac.perilaku.annotation.Behavior;
+import io.github.pcmnac.perilaku.annotation.BehaviorOf;
+import io.github.pcmnac.perilaku.annotation.Domain;
+import io.github.pcmnac.perilaku.provider.DefaultInstanceProvider;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;

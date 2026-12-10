@@ -3,7 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.github.pcmnac</groupId>
+  <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku</artifactId>
   <version>0.2.0</version>
   <packaging>jar</packaging>
@@ -38,7 +38,7 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- Reproducible builds: fixed timestamp for the jar contents. -->
     <project.build.outputTimestamp>2026-12-09T00:00:00Z</project.build.outputTimestamp>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>17</maven.compiler.release>
 
     <!-- Dependencies -->
     <reflections.version>0.10.2</reflections.version>
@@ -158,7 +158,7 @@
                   <version>[3.9.0,)</version>
                 </requireMavenVersion>
                 <requireJavaVersion>
-                  <version>[21,)</version>
+                  <version>[17,)</version>
                 </requireJavaVersion>
                 <requirePluginVersions>
                   <banLatest>true</banLatest>

@@ -1,6 +1,6 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
-import com.github.pcmnac.perilaku.annotation.BehaviorOf;
+import io.github.pcmnac.perilaku.annotation.BehaviorOf;
 import org.reflections.Reflections;
 
 /** Isolates the optional org.reflections dependency so the core loads without it. */

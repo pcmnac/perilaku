@@ -1,7 +1,7 @@
 # Contributing
 
 ## Setup
-JDK 21 or newer. Use the Maven wrapper (`./mvnw`); Maven itself is not needed.
+JDK 17 or newer (CI runs 17 and 21). Use the Maven wrapper (`./mvnw`); Maven itself is not needed.
 
 ```sh
 ./mvnw -B -ntp verify    # enforcer, tests, Spotless check, SpotBugs: what CI runs

@@ -1,4 +1,4 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
 /** Thrown when a behavior is missing or cannot be instantiated. */
 public class BehaviorException extends RuntimeException {

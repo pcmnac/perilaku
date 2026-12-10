@@ -1,6 +1,6 @@
 # 0002: Java 21 baseline and reflections 0.10.2
 
-- Status: Accepted
+- Status: Superseded by 0008 (the Java baseline; reflections 0.10.2 stands)
 - Date: 2026-12-09
 
 ## Context
