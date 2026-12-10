@@ -3,30 +3,37 @@
 The library is four small pieces. The registry does the work; everything else is an extension point.
 
 ```mermaid
-flowchart LR
-    subgraph app[Your code]
-      D[Domain objects]
-      B[Behavior interfaces]
-      I[Implementations<br/>@BehaviorOf]
+flowchart TB
+    subgraph app["Your code"]
+      direction LR
+      D["Domain objects"]
+      I["Implementations<br/>@BehaviorOf"]
     end
-    subgraph lib[perilaku]
-      P[Perilaku<br/>static facade]
-      R[BehaviorRegistry]
-      M[BehaviorModule<br/>ServiceLoader]
-      S[ClasspathScanner<br/>optional: reflections]
-      IP[InstanceProvider]
+    subgraph reg["Registration"]
+      direction LR
+      M["BehaviorModule<br/>ServiceLoader"]
+      S["ClasspathScanner<br/>optional: reflections"]
     end
-    DEF[DefaultInstanceProvider]
-    CDI[CdiInstanceProvider<br/>perilaku-cdi-provider]
-    D --> R
+    subgraph lib["perilaku"]
+      direction LR
+      P["Perilaku<br/>static facade"]
+      R["BehaviorRegistry"]
+      IP["InstanceProvider"]
+    end
+    subgraph prov["Providers"]
+      direction LR
+      DEF["DefaultInstanceProvider"]
+      CDI["CdiInstanceProvider<br/>perilaku-cdi-provider"]
+    end
+    I --> M
+    I --> S
+    M --> R
+    S --> R
     P --> R
-    M -- registers --> R
-    S -- finds --> I
-    I -- registered in --> R
-    R -- creates through --> IP
+    R --> IP
     IP --> DEF
     IP --> CDI
-    R -- returns --> B
+    D -. "get(object, Behavior)" .-> R
 ```
 
 ## Classes

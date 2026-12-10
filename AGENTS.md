@@ -31,6 +31,13 @@ Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `
 - Docs quote `ExamplesTest` regions marked `// [start:name]` / `// [end:name]`; keep them compiling and in sync.
 - No runtime dependencies in the core; `org.reflections` stays optional.
 
+## Documentation site
+- `mkdocs.yml` + `docs/` build a MkDocs Material site (`.github/workflows/docs.yml`, published to GitHub Pages from `main`).
+- Python deps are hash-pinned in `requirements-docs.txt` (regenerate with `pip-compile --generate-hashes` from `requirements-docs.in`).
+- Mermaid is fetched by `scripts/fetch-mermaid.sh` (pinned version, integrity-checked) so the site loads no CDN scripts. Local preview:
+  `python -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-docs.txt && ./scripts/fetch-mermaid.sh && .venv/bin/mkdocs serve`.
+- Node labels in Mermaid flowcharts go in double quotes (an unquoted `@` breaks the parser).
+
 ## Do not
 - Loosen pins, skip the enforcer, Spotless or SpotBugs, or commit secrets or personal data.
 - Publish, tag or release from the workflows, or add deploy jobs.

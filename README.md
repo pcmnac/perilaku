@@ -99,6 +99,8 @@ Java 21 or newer. Maven is not needed: use the wrapper.
 
 ## Documentation
 
+The same documentation is published at **https://pcmnac.github.io/perilaku/**.
+
 | | |
 |---|---|
 | [Getting started](docs/getting-started.md) | From zero to a working behavior |

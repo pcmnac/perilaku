@@ -1,6 +1,6 @@
 # Getting started
 
-You need Java 21+. perilaku is not on Maven Central, so install it locally first (see the [README](../README.md#install)).
+You need Java 21+. perilaku is not on Maven Central, so install it locally first (see the [README](https://github.com/pcmnac/perilaku#install)).
 
 ## 1. A domain class
 

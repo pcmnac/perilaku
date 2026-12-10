@@ -28,16 +28,16 @@ The first match wins, so a specific class always beats a general one, and a clas
 
 ```mermaid
 flowchart TD
-    A[get domainObject, Behavior] --> B{Behavior has<br/>any registration?}
-    B -- no --> X[BehaviorException:<br/>no implementations for behavior]
-    B -- yes --> C[C = domainObject class]
-    C --> D{implementation<br/>registered for C?}
-    D -- yes --> H[create and bind]
-    D -- no --> E{superclass below<br/>Object?}
-    E -- yes --> F[C = superclass] --> D
-    E -- no --> G{implementation for one<br/>of its interfaces?}
+    A["get domainObject, Behavior"] --> B{"Behavior has<br/>any registration?"}
+    B -- no --> X["BehaviorException:<br/>no implementations for behavior"]
+    B -- yes --> C["C = domainObject class"]
+    C --> D{"implementation<br/>registered for C?"}
+    D -- yes --> H["create and bind"]
+    D -- no --> E{"superclass below<br/>Object?"}
+    E -- yes --> F["C = superclass"] --> D
+    E -- no --> G{"implementation for one<br/>of its interfaces?"}
     G -- yes --> H
-    G -- no --> Y[BehaviorException:<br/>no implementation for domain]
+    G -- no --> Y["BehaviorException:<br/>no implementation for domain"]
 ```
 
 `supports(object, Behavior.class)` and `find(object, Behavior.class)` do the same lookup without throwing.
