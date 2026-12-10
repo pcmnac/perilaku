@@ -6,9 +6,13 @@ Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `
 
 ## Layout
 - `src/main/java/com/github/pcmnac/prilaku/BehaviorRegistry.java` thread-safe registry and lookup (one per context); `Pku.java` static facade over a default registry (`$` helper, `Enhanced` wrapper); `BehaviorException`.
+- `BehaviorModule` (ServiceLoader registration), `ClasspathScanner` (the only user of the optional `org.reflections`).
 - `annotation/` `@Behavior`, `@BehaviorOf`, `@Domain`. `provider/` `InstanceProvider` (extension point, found via `ServiceLoader`) and `DefaultInstanceProvider`.
 - `src/test/java/` JUnit 5 + AssertJ tests. `.mvn/wrapper/` Maven wrapper with checksums.
 - `.github/workflows/` CI (`ci.yml`) and CodeQL (`codeql.yml`). `docs/adr/` decisions.
+
+- `src/test/java/.../examples/ExamplesTest.java` holds the code quoted in `README.md` and `docs/`; change a snippet there, then update the docs.
+- `docs/` user documentation (Mermaid diagrams, `docs/images/*.svg`), `docs/guides/`, `docs/adr/`.
 
 ## Commands
 - `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
@@ -22,6 +26,10 @@ Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `
 - The Maven wrapper is pinned with `distributionSha256Sum` and `wrapperSha256Sum`; update them with the wrapper version.
 - Keep the public API (`Pku`, `Pku.Enhanced`, `BehaviorRegistry`, annotations, `InstanceProvider`) stable; logging goes through `System.Logger`.
 - GitHub Actions are pinned by full commit SHA with a `# vX.Y.Z` comment. Dependabot commits start with the `⬆️` prefix.
+
+## Docs
+- Docs quote `ExamplesTest` regions marked `// [start:name]` / `// [end:name]`; keep them compiling and in sync.
+- No runtime dependencies in the core; `org.reflections` stays optional.
 
 ## Do not
 - Loosen pins, skip the enforcer, Spotless or SpotBugs, or commit secrets or personal data.

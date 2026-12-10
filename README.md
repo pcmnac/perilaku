@@ -1,25 +1,91 @@
-# prilaku
-
-An attempt to use real OO in layered Java projects.
-
-In layered projects, domain classes usually end up as data holders while the logic lives in services that receive them.
-Prilaku keeps the domain object as the subject and attaches **behaviors** to it: a behavior is an interface, its
-implementation is registered for a domain class, and `$(domainObject).get(Behavior.class)` returns an instance of that
-implementation already bound to the domain object.
-
-> **Status: experiment.** This is a design experiment from 2016, kept working and documented but with no plans to publish it
-> to Maven Central or to grow it into a framework. Use it to read, learn from or fork.
+<p align="center"><img src="docs/images/hero.svg" alt="prilaku: rich domain objects for layered Java" width="100%"></p>
 
 [![CI](https://github.com/pcmnac/prilaku/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/prilaku/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Java 21+](https://img.shields.io/badge/java-21%2B-blue.svg)
+![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
 
-## Requirements
+**prilaku** attaches *behaviors* to your domain objects. A behavior is an interface; its implementation is registered for a
+domain class; `registry.get(order, Pricing.class)` returns an instance already bound to that order. The domain object stays the
+subject, and logic stops piling up in services that take it as an argument.
 
-- Java 21 or newer (the build sets `maven.compiler.release` to 21).
-- Maven is not needed: use the wrapper (`./mvnw`).
+> **Status: experiment.** A design experiment from 2016, kept working, tested and documented. It is not published to Maven
+> Central and has no plans to grow into a framework. Read it, try it, fork it.
+
+![Anemic model versus behaviors](docs/images/anemic-vs-behaviors.svg)
+
+## 30 seconds
+
+```java
+/** A behavior is an interface marked @Behavior. */
+@Behavior
+public interface Pricing {
+  long totalCents();
+}
+```
+
+```java
+/** Its implementation is bound to a domain class; the order is injected into the field. */
+@BehaviorOf(Order.class)
+public static class StandardPricing implements Pricing {
+  @Domain private Order order;
+
+  @Override
+  public long totalCents() {
+    return order.lineCents.stream().mapToLong(Long::longValue).sum();
+  }
+}
+
+/** A more specific implementation wins for the subclass. */
+@BehaviorOf(ExpressOrder.class)
+public static class ExpressPricing implements Pricing {
+  private final Order order; // constructor injection: no @Domain field, can be final
+
+  public ExpressPricing(Order order) {
+    this.order = order;
+  }
+
+  @Override
+  public long totalCents() {
+    return order.lineCents.stream().mapToLong(Long::longValue).sum() + 1500;
+  }
+}
+```
+
+```java
+BehaviorRegistry registry = new BehaviorRegistry(new DefaultInstanceProvider());
+registry.registerAll(StandardPricing.class, ExpressPricing.class, WeightPostage.class);
+
+Order standard = new Order(List.of(1000L, 2500L));
+Order express = new ExpressOrder(List.of(1000L, 2500L));
+
+long a = registry.get(standard, Pricing.class).totalCents(); // 3500
+long b = registry.get(express, Pricing.class).totalCents(); // 5000 (ExpressPricing wins)
+```
+
+Everything above is compiled and run by the test suite ([`ExamplesTest`](src/test/java/com/github/pcmnac/prilaku/examples/ExamplesTest.java)).
+
+## Why
+
+In layered projects, domain classes tend to become data holders while the rules live in `*Service` classes that receive them.
+Prilaku puts the rule next to the thing it is about, without making the domain class huge:
+
+- **One capability per interface.** `Pricing`, `Shipping`, `Invoice` are separate behaviors, each in its own class.
+- **Polymorphism where you want it.** A behavior registered for `Order` also serves `ExpressOrder`, unless `ExpressOrder` has its own.
+- **Works on classes, interfaces and records.** Register for an interface and every implementer gets it.
+- **No framework.** Zero runtime dependencies, Java 21, plain reflection. Behaviors are ordinary classes you can unit test.
+- **Pluggable construction.** Instances come from an `InstanceProvider`; the companion
+  [`prilaku-cdi-provider`](https://github.com/pcmnac/prilaku-cdi-provider) builds them with CDI so behaviors can `@Inject`.
 
 ## Install
 
-No version has been published to Maven Central or any other registry. The coordinates are:
+Not published. Build it and use it from your local Maven repository:
+
+```sh
+git clone https://github.com/pcmnac/prilaku.git
+cd prilaku
+./mvnw -B -ntp install
+```
 
 ```xml
 <dependency>
@@ -29,121 +95,33 @@ No version has been published to Maven Central or any other registry. The coordi
 </dependency>
 ```
 
-Until a release exists, install it into your local Maven repository:
-
-```sh
-git clone https://github.com/pcmnac/prilaku.git
-cd prilaku
-./mvnw -B -ntp install
-```
-
-## Usage
-
-```java
-import static com.github.pcmnac.prilaku.Pku.$;
-
-import com.github.pcmnac.prilaku.Pku;
-import com.github.pcmnac.prilaku.annotation.Behavior;
-import com.github.pcmnac.prilaku.annotation.BehaviorOf;
-import com.github.pcmnac.prilaku.annotation.Domain;
-
-// domain objects
-public class Account {
-  public String number;
-  public double amount;
-}
-
-public class PremiumAccount extends Account {}
-
-// a behavior is an interface annotated with @Behavior
-@Behavior
-public interface Serializer {
-  String serialize();
-}
-
-// its implementation is bound to a domain class; the domain object is injected into the @Domain field
-@BehaviorOf(Account.class)
-public class JsonAccountSerializer implements Serializer {
-  @Domain Account account;
-
-  @Override
-  public String serialize() {
-    return "{ number: \"" + account.number + "\", amount: " + account.amount + " }";
-  }
-}
-
-public class Main {
-  public static void main(String[] args) {
-    // finds every @BehaviorOf class under the package (uses org.reflections)
-    Pku.registerAnnotated("com.example");
-
-    Account account = new PremiumAccount();
-    account.number = "123456";
-    account.amount = 1000.65;
-
-    // PremiumAccount has no Serializer of its own, so the one of its superclass Account is used
-    System.out.println($(account).get(Serializer.class).serialize());
-  }
-}
-```
-
-How it works (see `Pku`):
-
-- `Pku.registerAnnotated(package)` scans a package for `@BehaviorOf` classes and registers each one for every
-  `@Behavior` interface it implements. `Pku.register(domainClass, behaviorInterface, implementation)` does the same by hand.
-- `Pku.get(domainObject, behaviorInterface)` (or `$(domainObject).get(...)`) looks for an implementation registered for the
-  domain object's class, then for its superclasses (up to, but not including, `Object`), so the most specific one wins.
-- A new behavior instance is created on every call and the domain object is injected into its `@Domain` field(s).
-- Instances are created by an `InstanceProvider`. If the classpath has a provider registered through
-  `java.util.ServiceLoader` (`META-INF/services/com.github.pcmnac.prilaku.provider.InstanceProvider`), the first one is used;
-  otherwise `DefaultInstanceProvider`, which calls the public no-argument constructor.
-- Registration and instance creation are logged at `DEBUG` through `java.lang.System.Logger`.
-
-### Companion: prilaku-cdi-provider
-
-[`prilaku-cdi-provider`](https://github.com/pcmnac/prilaku-cdi-provider) is an `InstanceProvider` that obtains behavior
-instances from CDI, so behaviors can use `@Inject`. It depends on this library, so **release `prilaku` first**, then update
-the version in `prilaku-cdi-provider` if it changed.
-
-## Build
-
-```sh
-./mvnw -B -ntp verify
-```
-
-`verify` runs the enforcer rules, compiles with `-Xlint:all`, runs the JUnit 5 tests, checks formatting (Spotless with
-google-java-format) and runs SpotBugs. Format the sources with `./mvnw spotless:apply`.
-
-## Project layout
-
-- `BehaviorRegistry`: the registry and lookup; `BehaviorException`: its failure type.
-- `Pku`: static facade over a default registry (`$` helper and the `Enhanced` wrapper).
-- `annotation/`: `@Behavior`, `@BehaviorOf`, `@Domain`.
-- `provider/`: the `InstanceProvider` extension point and `DefaultInstanceProvider`.
-
-`Pku` is a convenience facade over one process-wide `BehaviorRegistry`. When you need isolation (tests, several contexts) create
-your own: `new BehaviorRegistry(new DefaultInstanceProvider())`, then `register(...)`, `registerAll(Impl.class, ...)` (no classpath
-scanning) or `registerAnnotated("com.example")`, and `get(domainObject, Behavior.class)`. A registry is thread-safe, and a missing
-or failing behavior raises `BehaviorException`.
-
-## Supply-chain protections
-
-- Every dependency and plugin has an exact version (no ranges, `SNAPSHOT`, `LATEST` or `RELEASE`); `maven-enforcer-plugin`
-  fails the build on dynamic versions, plugins without a version and dependency convergence problems.
-- The Maven wrapper pins Maven 3.9.15 and checks the distribution (`distributionSha256Sum`) and the wrapper jar
-  (`wrapperSha256Sum`).
-- The jar is built reproducibly (`project.build.outputTimestamp`).
-- CI pins every GitHub Action by commit SHA, runs with read-only permissions, and has CodeQL and dependency review on pull
-  requests. Dependabot (Maven and GitHub Actions, weekly, 3-day cooldown) proposes the updates.
-- Nothing is published or deployed by the workflows.
+Java 21 or newer. Maven is not needed: use the wrapper.
 
 ## Documentation
 
-[AGENTS.md](AGENTS.md) (for coding agents), [docs/adr](docs/adr/README.md) (decisions), [CONTRIBUTING.md](CONTRIBUTING.md).
+| | |
+|---|---|
+| [Getting started](docs/getting-started.md) | From zero to a working behavior |
+| [Concepts](docs/concepts.md) | Domain object, behavior, implementation, registry, resolution order |
+| [Architecture](docs/architecture.md) | Components, class and sequence diagrams, design decisions |
+| [Guides](docs/guides/) | [Testing](docs/guides/testing.md), [registration without scanning](docs/guides/registration.md), [constructor injection](docs/guides/constructor-injection.md), [CDI](docs/guides/cdi.md) |
+| [Comparison](docs/comparison.md) | When to use it, and when plain services or other patterns are better |
+| [FAQ and limitations](docs/faq.md) | Thread safety, performance, what it does not do |
+| [Decisions (ADRs)](docs/adr/README.md) | Why the build and the code look the way they do |
 
-## Security
+For contributors: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) (for coding agents).
 
-See [SECURITY.md](SECURITY.md).
+## The name
+
+The origin of the name is not recorded in the repository and the author no longer remembers it. It most likely comes from
+*perilaku*, the Indonesian and Malay word for "behavior", which is exactly what the library is about.
+
+## Security and supply chain
+
+Every dependency and plugin is pinned to an exact version, the Maven wrapper is checksum-verified, the build is reproducible,
+and CI (read-only permissions, actions pinned by SHA, CodeQL, dependency review) never publishes anything. Details in
+[ADR 0001](docs/adr/0001-exact-versions-and-enforcer.md) and [ADR 0004](docs/adr/0004-ci-and-security-scanning.md).
+Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

@@ -25,3 +25,7 @@ Short imperative subject. Dependabot uses the `⬆️` prefix for dependency bum
 Report vulnerabilities privately as described in [SECURITY.md](./SECURITY.md), not in public issues.
 
 See also [AGENTS.md](./AGENTS.md) and the decisions in [docs/adr](./docs/adr/README.md).
+
+## Documentation
+User docs live in `docs/` and the README. Code samples come from `src/test/java/.../examples/ExamplesTest.java` (regions marked
+`// [start:name]`); edit them there so the build keeps them honest, then update the docs that quote them.
