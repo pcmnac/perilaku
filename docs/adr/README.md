@@ -12,6 +12,7 @@ Short records of decisions that shape this repo. Format (MADR-lite): Title, Stat
 | [0006](./0006-core-without-runtime-dependencies.md) | Zero-dependency core, richer lookup and tested documentation |
 | [0007](./0007-rename-to-perilaku.md) | Rename prilaku to perilaku |
 | [0008](./0008-maven-central-group-id-and-java-17.md) | io.github.pcmnac group id and a Java 17 baseline |
+| [0009](./0009-relicense-to-mit.md) | Relicense to MIT |
 
 ## Adding one
 Copy the last file, use the next number and a short kebab-case name, set `Status` (`Proposed`, `Accepted`, `Superseded by NNNN`),

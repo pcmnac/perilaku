@@ -69,3 +69,4 @@ nav:
       - adr/0006-core-without-runtime-dependencies.md
       - adr/0007-rename-to-perilaku.md
       - adr/0008-maven-central-group-id-and-java-17.md
+      - adr/0009-relicense-to-mit.md

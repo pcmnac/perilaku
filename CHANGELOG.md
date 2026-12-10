@@ -5,6 +5,9 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Changed
+- License: MIT (was Apache 2.0), aligned with the companion projects. Added a Code of Conduct.
+
 ### Added
 - Spring Boot guide (the starter lives in `perilaku-spring-boot-starter`).
 - Integration test against Hibernate 7 entities and proxies (`integration-tests/jpa`) and a JPA guide, including the base-typed proxy caveat.
