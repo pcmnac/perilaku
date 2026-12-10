@@ -30,6 +30,7 @@ Java 17+ library, Maven, Apache 2.0. Not published to Maven Central. Companion: 
 ## Docs
 - `benchmarks/` is a separate Maven project (JMH); run `benchmarks/run.sh`. It is not part of the build or CI.
 - Add user-visible changes to `CHANGELOG.md`.
+- `examples/shop` is a separate Maven project (built by the `examples` CI job after installing the library).
 - Docs quote `ExamplesTest` regions marked `// [start:name]` / `// [end:name]`; keep them compiling and in sync.
 - No runtime dependencies in the core; `org.reflections` stays optional.
 

@@ -107,6 +107,7 @@ The same documentation is published at **https://pcmnac.github.io/perilaku/**.
 | [Concepts](docs/concepts.md) | Domain object, behavior, implementation, registry, resolution order |
 | [Architecture](docs/architecture.md) | Components, class and sequence diagrams, design decisions |
 | [Guides](docs/guides/) | [Testing](docs/guides/testing.md), [registration without scanning](docs/guides/registration.md), [constructor injection](docs/guides/constructor-injection.md), [CDI](docs/guides/cdi.md) |
+| [Example](examples/shop) | The same shop written with services and with behaviors, tested to give identical answers |
 | [Comparison](docs/comparison.md) | When to use it, and when plain services or other patterns are better |
 | [FAQ and limitations](docs/faq.md) | Thread safety, performance, what it does not do |
 | [Decisions (ADRs)](docs/adr/README.md) | Why the build and the code look the way they do |

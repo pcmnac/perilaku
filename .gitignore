@@ -24,3 +24,4 @@ target
 .env*
 _site/
 docs/javascripts/mermaid.min.js
+examples/**/target/
