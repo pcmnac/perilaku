@@ -22,3 +22,5 @@ target
 .idea/
 .vscode/
 .env*
+_site/
+docs/javascripts/mermaid.min.js

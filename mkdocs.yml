@@ -1,0 +1,68 @@
+site_name: perilaku
+site_description: Rich domain objects for layered Java, by attaching behaviors to them.
+site_url: https://pcmnac.github.io/perilaku/
+repo_url: https://github.com/pcmnac/perilaku
+repo_name: pcmnac/perilaku
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_javascript:
+  - javascripts/mermaid.min.js
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - Architecture: architecture.md
+  - Guides:
+      - Registration: guides/registration.md
+      - Constructor injection: guides/constructor-injection.md
+      - Testing: guides/testing.md
+      - CDI: guides/cdi.md
+  - Comparison: comparison.md
+  - FAQ and limitations: faq.md
+  - Decisions:
+      - adr/README.md
+      - adr/0001-exact-versions-and-enforcer.md
+      - adr/0002-java-21-baseline.md
+      - adr/0003-formatting-and-static-analysis-in-verify.md
+      - adr/0004-ci-and-security-scanning.md
+      - adr/0005-instance-based-behavior-registry.md
+      - adr/0006-core-without-runtime-dependencies.md
+      - adr/0007-rename-to-perilaku.md
