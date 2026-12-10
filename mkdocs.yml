@@ -55,6 +55,7 @@ nav:
       - Constructor injection: guides/constructor-injection.md
       - Testing: guides/testing.md
       - JPA and Hibernate: guides/jpa.md
+      - Spring Boot: guides/spring.md
       - CDI: guides/cdi.md
   - Comparison: comparison.md
   - FAQ and limitations: faq.md

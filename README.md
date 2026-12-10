@@ -106,7 +106,7 @@ The same documentation is published at **https://pcmnac.github.io/perilaku/**.
 | [Getting started](docs/getting-started.md) | From zero to a working behavior |
 | [Concepts](docs/concepts.md) | Domain object, behavior, implementation, registry, resolution order |
 | [Architecture](docs/architecture.md) | Components, class and sequence diagrams, design decisions |
-| [Guides](docs/guides/) | [Testing](docs/guides/testing.md), [registration without scanning](docs/guides/registration.md), [constructor injection](docs/guides/constructor-injection.md), [CDI](docs/guides/cdi.md), [JPA and Hibernate](docs/guides/jpa.md) |
+| [Guides](docs/guides/) | [Testing](docs/guides/testing.md), [registration without scanning](docs/guides/registration.md), [constructor injection](docs/guides/constructor-injection.md), [CDI](docs/guides/cdi.md), [JPA and Hibernate](docs/guides/jpa.md), [Spring Boot](docs/guides/spring.md) |
 | [Example](examples/shop) | The same shop written with services and with behaviors, tested to give identical answers |
 | [Comparison](docs/comparison.md) | When to use it, and when plain services or other patterns are better |
 | [FAQ and limitations](docs/faq.md) | Thread safety, performance, what it does not do |
