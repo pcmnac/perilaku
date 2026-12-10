@@ -4,13 +4,13 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.github.pcmnac</groupId>
-  <artifactId>prilaku</artifactId>
+  <artifactId>perilaku</artifactId>
   <version>0.2.0</version>
   <packaging>jar</packaging>
 
-  <name>Prilaku</name>
+  <name>Perilaku</name>
   <description>An attempt to use real OO in layered Java projects</description>
-  <url>https://github.com/pcmnac/prilaku</url>
+  <url>https://github.com/pcmnac/perilaku</url>
 
   <licenses>
     <license>
@@ -28,9 +28,9 @@
   </developers>
 
   <scm>
-    <connection>scm:git:https://github.com/pcmnac/prilaku.git</connection>
-    <developerConnection>scm:git:ssh://git@github.com/pcmnac/prilaku.git</developerConnection>
-    <url>https://github.com/pcmnac/prilaku</url>
+    <connection>scm:git:https://github.com/pcmnac/perilaku.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/pcmnac/perilaku.git</developerConnection>
+    <url>https://github.com/pcmnac/perilaku</url>
   </scm>
 
   <properties>
@@ -78,6 +78,7 @@
       <groupId>org.reflections</groupId>
       <artifactId>reflections</artifactId>
       <version>${reflections.version}</version>
+      <optional>true</optional>
     </dependency>
 
     <dependency>

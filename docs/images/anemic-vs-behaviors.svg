@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title id="t">Anemic model versus behaviors</title>
+  <desc id="d">Left: services receive a data holder. Right: the domain object is the subject and asks for behaviors.</desc>
+  <rect width="900" height="330" rx="16" fill="#ffffff" stroke="#d6def0"/>
+  <g font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+    <text x="225" y="40" font-weight="700" fill="#1a2a4a">Layered, anemic model</text>
+    <text x="675" y="40" font-weight="700" fill="#1a2a4a">With behaviors</text>
+    <line x1="450" y1="20" x2="450" y2="310" stroke="#d6def0"/>
+    <g stroke="#3a6fe0" stroke-width="1.5">
+      <rect x="40" y="70" width="170" height="44" rx="8" fill="#eef3ff"/><rect x="240" y="70" width="170" height="44" rx="8" fill="#eef3ff"/>
+      <rect x="140" y="220" width="170" height="60" rx="8" fill="#ffffff" stroke-dasharray="5 4"/>
+    </g>
+    <text x="125" y="97" fill="#1a2a4a">PricingService</text><text x="325" y="97" fill="#1a2a4a">ShippingService</text>
+    <text x="225" y="246" fill="#1a2a4a">Order</text><text x="225" y="266" fill="#5b6b8f" font-size="13">fields + getters only</text>
+    <g stroke="#7f8db0" stroke-width="1.5" fill="none"><path d="M125 114 L205 220"/><path d="M325 114 L245 220"/></g>
+    <text x="225" y="160" fill="#5b6b8f" font-size="13">logic lives outside, the object is passed in</text>
+    <g stroke="#3a6fe0" stroke-width="1.5">
+      <rect x="590" y="110" width="170" height="80" rx="10" fill="#22304f"/>
+      <rect x="520" y="230" width="150" height="40" rx="8" fill="#eef3ff"/><rect x="690" y="230" width="150" height="40" rx="8" fill="#eef3ff"/>
+      <rect x="520" y="60" width="150" height="34" rx="8" fill="#eef3ff"/><rect x="690" y="60" width="150" height="34" rx="8" fill="#eef3ff"/>
+    </g>
+    <text x="675" y="146" fill="#ffffff" font-weight="700">Order</text><text x="675" y="168" fill="#9fb0d8" font-size="13">the subject</text>
+    <text x="595" y="82" fill="#1a2a4a" font-size="13">Pricing</text><text x="765" y="82" fill="#1a2a4a" font-size="13">Shipping</text>
+    <text x="595" y="255" fill="#1a2a4a" font-size="13">StandardPricing</text><text x="765" y="255" fill="#1a2a4a" font-size="13">CourierShipping</text>
+    <g stroke="#7f8db0" stroke-width="1.5" fill="none"><path d="M620 94 L640 110"/><path d="M730 94 L710 110"/><path d="M620 230 L640 190"/><path d="M730 230 L710 190"/></g>
+  </g>
+</svg>

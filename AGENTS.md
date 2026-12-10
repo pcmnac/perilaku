@@ -1,29 +1,37 @@
 # AGENTS.md
 
-Prilaku: "an attempt to use real OO in layered Java projects". Domain objects get behaviors: an interface annotated `@Behavior`, an
+Perilaku: "an attempt to use real OO in layered Java projects". Domain objects get behaviors: an interface annotated `@Behavior`, an
 implementation annotated `@BehaviorOf(DomainClass)`, and `$(domainObject).get(Behavior.class)` returns an instance bound to the object.
-Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `pcmnac/prilaku-cdi-provider` (depends on this one).
+Java 21 library, Maven, Apache 2.0. Not published to Maven Central. Companion: `pcmnac/perilaku-cdi-provider` (depends on this one).
 
 ## Layout
-- `src/main/java/com/github/pcmnac/prilaku/BehaviorRegistry.java` thread-safe registry and lookup (one per context); `Pku.java` static facade over a default registry (`$` helper, `Enhanced` wrapper); `BehaviorException`.
+- `src/main/java/com/github/pcmnac/perilaku/BehaviorRegistry.java` thread-safe registry and lookup (one per context); `Perilaku.java` static facade over a default registry (`$` helper, `Enhanced` wrapper); `BehaviorException`.
+- `BehaviorModule` (ServiceLoader registration), `ClasspathScanner` (the only user of the optional `org.reflections`).
 - `annotation/` `@Behavior`, `@BehaviorOf`, `@Domain`. `provider/` `InstanceProvider` (extension point, found via `ServiceLoader`) and `DefaultInstanceProvider`.
 - `src/test/java/` JUnit 5 + AssertJ tests. `.mvn/wrapper/` Maven wrapper with checksums.
 - `.github/workflows/` CI (`ci.yml`) and CodeQL (`codeql.yml`). `docs/adr/` decisions.
 
+- `src/test/java/.../examples/ExamplesTest.java` holds the code quoted in `README.md` and `docs/`; change a snippet there, then update the docs.
+- `docs/` user documentation (Mermaid diagrams, `docs/images/*.svg`), `docs/guides/`, `docs/adr/`.
+
 ## Commands
 - `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
 - `./mvnw spotless:apply` format sources (google-java-format)
-- `./mvnw -B -ntp install` install into the local Maven repository (needed by `prilaku-cdi-provider`)
+- `./mvnw -B -ntp install` install into the local Maven repository (needed by `perilaku-cdi-provider`)
 - Needs JDK 21; use the wrapper, not a system Maven.
 
 ## Conventions
 - Every dependency and plugin has an exact version (properties in `pom.xml`). No ranges, `SNAPSHOT`, `LATEST` or `RELEASE`;
   `maven-enforcer-plugin` fails the build on them, and on dependency convergence problems.
 - The Maven wrapper is pinned with `distributionSha256Sum` and `wrapperSha256Sum`; update them with the wrapper version.
-- Keep the public API (`Pku`, `Pku.Enhanced`, `BehaviorRegistry`, annotations, `InstanceProvider`) stable; logging goes through `System.Logger`.
+- Keep the public API (`Perilaku`, `Perilaku.Enhanced`, `BehaviorRegistry`, annotations, `InstanceProvider`) stable; logging goes through `System.Logger`.
 - GitHub Actions are pinned by full commit SHA with a `# vX.Y.Z` comment. Dependabot commits start with the `⬆️` prefix.
+
+## Docs
+- Docs quote `ExamplesTest` regions marked `// [start:name]` / `// [end:name]`; keep them compiling and in sync.
+- No runtime dependencies in the core; `org.reflections` stays optional.
 
 ## Do not
 - Loosen pins, skip the enforcer, Spotless or SpotBugs, or commit secrets or personal data.
 - Publish, tag or release from the workflows, or add deploy jobs.
-- Release or change the version without releasing `prilaku` before `prilaku-cdi-provider`.
+- Release or change the version without releasing `perilaku` before `perilaku-cdi-provider`.

@@ -19,9 +19,13 @@ Short imperative subject. Dependabot uses the `⬆️` prefix for dependency bum
 ## Dependencies
 - Exact versions only, in the `pom.xml` properties; the enforcer rejects ranges, `SNAPSHOT`, `LATEST` and `RELEASE`.
 - GitHub Actions are pinned by commit SHA with a version comment.
-- `prilaku-cdi-provider` depends on this artifact: release `prilaku` first.
+- `perilaku-cdi-provider` depends on this artifact: release `perilaku` first.
 
 ## Security
 Report vulnerabilities privately as described in [SECURITY.md](./SECURITY.md), not in public issues.
 
 See also [AGENTS.md](./AGENTS.md) and the decisions in [docs/adr](./docs/adr/README.md).
+
+## Documentation
+User docs live in `docs/` and the README. Code samples come from `src/test/java/.../examples/ExamplesTest.java` (regions marked
+`// [start:name]`); edit them there so the build keeps them honest, then update the docs that quote them.

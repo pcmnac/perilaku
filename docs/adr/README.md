@@ -9,6 +9,8 @@ Short records of decisions that shape this repo. Format (MADR-lite): Title, Stat
 | [0003](./0003-formatting-and-static-analysis-in-verify.md) | Spotless and SpotBugs run in verify |
 | [0004](./0004-ci-and-security-scanning.md) | CI, CodeQL, dependency review and SHA-pinned actions |
 | [0005](./0005-instance-based-behavior-registry.md) | Instance-based, thread-safe behavior registry |
+| [0006](./0006-core-without-runtime-dependencies.md) | Zero-dependency core, richer lookup and tested documentation |
+| [0007](./0007-rename-to-perilaku.md) | Rename prilaku to perilaku |
 
 ## Adding one
 Copy the last file, use the next number and a short kebab-case name, set `Status` (`Proposed`, `Accepted`, `Superseded by NNNN`),
