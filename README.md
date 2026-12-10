@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/images/hero.svg" alt="perilaku: rich domain objects for layered Java" width="100%"></p>
 
 [![CI](https://github.com/pcmnac/perilaku/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Java 17+](https://img.shields.io/badge/java-17%2B-blue.svg)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
 
@@ -131,4 +131,4 @@ Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[Apache License 2.0](LICENSE).
+[MIT License](LICENSE). See also the [Code of Conduct](CODE_OF_CONDUCT.md).
