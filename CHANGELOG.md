@@ -5,6 +5,9 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Added
+- Integration test against Hibernate 7 entities and proxies (`integration-tests/jpa`) and a JPA guide, including the base-typed proxy caveat.
+
 ## [0.2.0] - development
 
 ### Added

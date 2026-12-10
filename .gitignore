@@ -25,3 +25,4 @@ target
 _site/
 docs/javascripts/mermaid.min.js
 examples/**/target/
+integration-tests/**/target/
