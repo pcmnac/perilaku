@@ -1,6 +1,6 @@
 # Getting started
 
-You need Java 21+. prilaku is not on Maven Central, so install it locally first (see the [README](../README.md#install)).
+You need Java 21+. perilaku is not on Maven Central, so install it locally first (see the [README](../README.md#install)).
 
 ## 1. A domain class
 
@@ -86,11 +86,11 @@ Each `get` creates a **new** behavior instance bound to the object you passed. T
 
 ## The static shortcut
 
-If one registry per process is enough, `Pku` wraps a default one and offers the `$` helper:
+If one registry per process is enough, `Perilaku` wraps a default one and offers the `$` helper:
 
 ```java
-// Pku is a process-wide facade over one default registry.
-com.github.pcmnac.prilaku.Pku.registerAll(StandardPricing.class);
+// Perilaku is a process-wide facade over one default registry.
+com.github.pcmnac.perilaku.Perilaku.registerAll(StandardPricing.class);
 long total = $(new Order(List.of(100L, 200L))).get(Pricing.class).totalCents(); // 300
 ```
 

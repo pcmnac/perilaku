@@ -1,11 +1,11 @@
-<p align="center"><img src="docs/images/hero.svg" alt="prilaku: rich domain objects for layered Java" width="100%"></p>
+<p align="center"><img src="docs/images/hero.svg" alt="perilaku: rich domain objects for layered Java" width="100%"></p>
 
-[![CI](https://github.com/pcmnac/prilaku/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/prilaku/actions/workflows/ci.yml)
+[![CI](https://github.com/pcmnac/perilaku/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Java 21+](https://img.shields.io/badge/java-21%2B-blue.svg)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
 
-**prilaku** attaches *behaviors* to your domain objects. A behavior is an interface; its implementation is registered for a
+**perilaku** attaches *behaviors* to your domain objects. A behavior is an interface; its implementation is registered for a
 domain class; `registry.get(order, Pricing.class)` returns an instance already bound to that order. The domain object stays the
 subject, and logic stops piling up in services that take it as an argument.
 
@@ -63,34 +63,34 @@ long a = registry.get(standard, Pricing.class).totalCents(); // 3500
 long b = registry.get(express, Pricing.class).totalCents(); // 5000 (ExpressPricing wins)
 ```
 
-Everything above is compiled and run by the test suite ([`ExamplesTest`](src/test/java/com/github/pcmnac/prilaku/examples/ExamplesTest.java)).
+Everything above is compiled and run by the test suite ([`ExamplesTest`](src/test/java/com/github/pcmnac/perilaku/examples/ExamplesTest.java)).
 
 ## Why
 
 In layered projects, domain classes tend to become data holders while the rules live in `*Service` classes that receive them.
-Prilaku puts the rule next to the thing it is about, without making the domain class huge:
+Perilaku puts the rule next to the thing it is about, without making the domain class huge:
 
 - **One capability per interface.** `Pricing`, `Shipping`, `Invoice` are separate behaviors, each in its own class.
 - **Polymorphism where you want it.** A behavior registered for `Order` also serves `ExpressOrder`, unless `ExpressOrder` has its own.
 - **Works on classes, interfaces and records.** Register for an interface and every implementer gets it.
 - **No framework.** Zero runtime dependencies, Java 21, plain reflection. Behaviors are ordinary classes you can unit test.
 - **Pluggable construction.** Instances come from an `InstanceProvider`; the companion
-  [`prilaku-cdi-provider`](https://github.com/pcmnac/prilaku-cdi-provider) builds them with CDI so behaviors can `@Inject`.
+  [`perilaku-cdi-provider`](https://github.com/pcmnac/perilaku-cdi-provider) builds them with CDI so behaviors can `@Inject`.
 
 ## Install
 
 Not published. Build it and use it from your local Maven repository:
 
 ```sh
-git clone https://github.com/pcmnac/prilaku.git
-cd prilaku
+git clone https://github.com/pcmnac/perilaku.git
+cd perilaku
 ./mvnw -B -ntp install
 ```
 
 ```xml
 <dependency>
   <groupId>com.github.pcmnac</groupId>
-  <artifactId>prilaku</artifactId>
+  <artifactId>perilaku</artifactId>
   <version>0.2.0</version>
 </dependency>
 ```
@@ -113,8 +113,11 @@ For contributors: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) 
 
 ## The name
 
-The author picked the name in 2016 by looking up the word "behavior" in Google Translate. The translation is not recorded, but
-*prilaku* matches *perilaku*, the Indonesian and Malay word for "behavior", which is exactly what the library is about.
+*Perilaku* is the Indonesian and Malay word for "behavior", which is what the library is about.
+
+The project started in 2016 as **prilaku**, a name the author got by looking up "behavior" in Google Translate. The translation was
+probably a slip, so in December 2026 it was renamed to the correct spelling. The old name only survives in the git history of
+the repository and in the old repository URL, which GitHub redirects.
 
 ## Security and supply chain
 

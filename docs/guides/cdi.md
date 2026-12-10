@@ -1,14 +1,14 @@
 # Using CDI
 
-[`prilaku-cdi-provider`](https://github.com/pcmnac/prilaku-cdi-provider) is an `InstanceProvider` that asks the CDI container
+[`perilaku-cdi-provider`](https://github.com/pcmnac/perilaku-cdi-provider) is an `InstanceProvider` that asks the CDI container
 for behavior instances, so behaviors can use `@Inject`, producers and qualifiers. It targets CDI 4.1 (`jakarta.enterprise`) and needs
-`prilaku` 0.2.0. Neither is published; install both locally.
+`perilaku` 0.2.0. Neither is published; install both locally.
 
 ```java
 @BehaviorOf(Order.class)
 public class StandardPricing implements Pricing {
   @Inject TaxTable taxes;          // from the container
-  @Domain private Order order;     // from prilaku
+  @Domain private Order order;     // from perilaku
 
   @Override
   public long totalCents() {
@@ -17,7 +17,7 @@ public class StandardPricing implements Pricing {
 }
 ```
 
-With the module on the classpath, `Pku` finds it through `ServiceLoader`. With your own registry:
+With the module on the classpath, `Perilaku` finds it through `ServiceLoader`. With your own registry:
 
 ```java
 BehaviorRegistry registry = new BehaviorRegistry(new CdiInstanceProvider());

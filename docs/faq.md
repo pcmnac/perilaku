@@ -10,7 +10,7 @@ measuring for your case.
 **Why is the behavior a new object every time?** So it can hold the domain object without sharing state. If you need caching,
 cache the result in your code.
 
-**Can a behavior call another behavior?** Yes: take the registry (or use `Pku`) and ask for it with the same domain object.
+**Can a behavior call another behavior?** Yes: take the registry (or use `Perilaku`) and ask for it with the same domain object.
 
 **Can I register the same behavior for two unrelated classes?** Yes: use two `@BehaviorOf` classes, or `register(...)` twice
 with the same implementation class.
@@ -29,6 +29,6 @@ object's runtime class and its supertypes.
 ## Limitations
 
 - Lookup happens at runtime; a missing behavior is a `BehaviorException` at the call, not a compile error.
-- `@Domain` fields are written with reflection (`setAccessible`); on a module path, open the package to prilaku.
+- `@Domain` fields are written with reflection (`setAccessible`); on a module path, open the package to perilaku.
 - One implementation per (behavior, domain class); there is no composition or chaining of implementations.
 - No instance caching, no AOP, no generated code.

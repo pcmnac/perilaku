@@ -25,13 +25,13 @@ public static class ShopModule implements BehaviorModule {
 }
 ```
 
-List it in `META-INF/services/com.github.pcmnac.prilaku.BehaviorModule`:
+List it in `META-INF/services/com.github.pcmnac.perilaku.BehaviorModule`:
 
 ```
 com.example.shop.ShopModule
 ```
 
-and call `registry.registerModules()` (or `Pku.registerModules()`) once at start-up. No scanning, so it is cheap and predictable.
+and call `registry.registerModules()` (or `Perilaku.registerModules()`) once at start-up. No scanning, so it is cheap and predictable.
 
 ## 3. Package scan (optional)
 
@@ -39,7 +39,7 @@ and call `registry.registerModules()` (or `Pku.registerModules()`) once at start
 registry.registerAnnotated("com.example.shop");
 ```
 
-This needs `org.reflections:reflections` on the classpath; prilaku declares it as an optional dependency, so add it yourself:
+This needs `org.reflections:reflections` on the classpath; perilaku declares it as an optional dependency, so add it yourself:
 
 ```xml
 <dependency>

@@ -1,14 +1,14 @@
-package com.github.pcmnac.prilaku.examples;
+package com.github.pcmnac.perilaku.examples;
 
-import static com.github.pcmnac.prilaku.Pku.$;
+import static com.github.pcmnac.perilaku.Perilaku.$;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.github.pcmnac.prilaku.BehaviorModule;
-import com.github.pcmnac.prilaku.BehaviorRegistry;
-import com.github.pcmnac.prilaku.annotation.Behavior;
-import com.github.pcmnac.prilaku.annotation.BehaviorOf;
-import com.github.pcmnac.prilaku.annotation.Domain;
-import com.github.pcmnac.prilaku.provider.DefaultInstanceProvider;
+import com.github.pcmnac.perilaku.BehaviorModule;
+import com.github.pcmnac.perilaku.BehaviorRegistry;
+import com.github.pcmnac.perilaku.annotation.Behavior;
+import com.github.pcmnac.perilaku.annotation.BehaviorOf;
+import com.github.pcmnac.perilaku.annotation.Domain;
+import com.github.pcmnac.perilaku.provider.DefaultInstanceProvider;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -140,8 +140,8 @@ class ExamplesTest {
   @Test
   void staticFacade() {
     // [start:facade]
-    // Pku is a process-wide facade over one default registry.
-    com.github.pcmnac.prilaku.Pku.registerAll(StandardPricing.class);
+    // Perilaku is a process-wide facade over one default registry.
+    com.github.pcmnac.perilaku.Perilaku.registerAll(StandardPricing.class);
     long total = $(new Order(List.of(100L, 200L))).get(Pricing.class).totalCents(); // 300
     // [end:facade]
     assertThat(total).isEqualTo(300);

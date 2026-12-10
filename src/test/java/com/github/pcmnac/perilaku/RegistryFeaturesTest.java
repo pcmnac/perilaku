@@ -1,11 +1,11 @@
-package com.github.pcmnac.prilaku;
+package com.github.pcmnac.perilaku;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.github.pcmnac.prilaku.annotation.Behavior;
-import com.github.pcmnac.prilaku.annotation.BehaviorOf;
-import com.github.pcmnac.prilaku.annotation.Domain;
-import com.github.pcmnac.prilaku.provider.DefaultInstanceProvider;
+import com.github.pcmnac.perilaku.annotation.Behavior;
+import com.github.pcmnac.perilaku.annotation.BehaviorOf;
+import com.github.pcmnac.perilaku.annotation.Domain;
+import com.github.pcmnac.perilaku.provider.DefaultInstanceProvider;
 import org.junit.jupiter.api.Test;
 
 class RegistryFeaturesTest {

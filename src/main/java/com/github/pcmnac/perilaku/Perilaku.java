@@ -1,7 +1,7 @@
-package com.github.pcmnac.prilaku;
+package com.github.pcmnac.perilaku;
 
-import com.github.pcmnac.prilaku.provider.DefaultInstanceProvider;
-import com.github.pcmnac.prilaku.provider.InstanceProvider;
+import com.github.pcmnac.perilaku.provider.DefaultInstanceProvider;
+import com.github.pcmnac.perilaku.provider.InstanceProvider;
 import java.util.ServiceLoader;
 
 /**
@@ -10,7 +10,7 @@ import java.util.ServiceLoader;
  *
  * @author pcmnac@gmail.com
  */
-public class Pku {
+public class Perilaku {
 
   public static class Enhanced {
     private Object domainObject;
@@ -20,7 +20,7 @@ public class Pku {
     }
 
     public <T> T get(Class<? extends T> behaviorInterfaceType) {
-      return Pku.get(domainObject, behaviorInterfaceType);
+      return Perilaku.get(domainObject, behaviorInterfaceType);
     }
   }
 

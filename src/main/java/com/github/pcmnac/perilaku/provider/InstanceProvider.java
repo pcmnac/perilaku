@@ -1,4 +1,4 @@
-package com.github.pcmnac.prilaku.provider;
+package com.github.pcmnac.perilaku.provider;
 
 /** Creates behavior instances. The extension point for dependency injection containers. */
 public interface InstanceProvider {

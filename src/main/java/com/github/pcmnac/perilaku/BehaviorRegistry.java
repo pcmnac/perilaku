@@ -1,9 +1,9 @@
-package com.github.pcmnac.prilaku;
+package com.github.pcmnac.perilaku;
 
-import com.github.pcmnac.prilaku.annotation.Behavior;
-import com.github.pcmnac.prilaku.annotation.BehaviorOf;
-import com.github.pcmnac.prilaku.annotation.Domain;
-import com.github.pcmnac.prilaku.provider.InstanceProvider;
+import com.github.pcmnac.perilaku.annotation.Behavior;
+import com.github.pcmnac.perilaku.annotation.BehaviorOf;
+import com.github.pcmnac.perilaku.annotation.Domain;
+import com.github.pcmnac.perilaku.provider.InstanceProvider;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.lang.reflect.Field;
@@ -21,8 +21,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * A registry of behavior implementations, independent of any other registry. Use one per context
- * (tests, tenants, modules) instead of the process-wide {@link Pku} facade. Thread-safe: it can be
- * filled and queried concurrently.
+ * (tests, tenants, modules) instead of the process-wide {@link Perilaku} facade. Thread-safe: it
+ * can be filled and queried concurrently.
  *
  * <p>Lookup order for a domain object: its class, then each superclass (below {@code Object}), then
  * its interfaces, nearest first. The first registered implementation wins, so the most specific one

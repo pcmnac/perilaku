@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="t d">
-  <title id="t">prilaku</title>
+  <title id="t">perilaku</title>
   <desc id="d">A domain object in the center with behavior interfaces attached to it, each bound to an implementation.</desc>
   <rect width="900" height="260" rx="16" fill="#0f1b33"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">
-    <text x="40" y="62" fill="#8ba6e6" font-size="34" font-weight="700" font-family="system-ui, sans-serif">prilaku</text>
+    <text x="40" y="62" fill="#8ba6e6" font-size="34" font-weight="700" font-family="system-ui, sans-serif">perilaku</text>
     <text x="40" y="94" fill="#c8d3ec" font-family="system-ui, sans-serif" font-size="16">Rich domain objects for layered Java.</text>
     <text x="40" y="196" fill="#7f8db0" font-size="14">$(order).get(Pricing.class).totalCents()</text>
     <rect x="360" y="90" width="150" height="80" rx="10" fill="#22304f" stroke="#8ba6e6" stroke-width="2"/>

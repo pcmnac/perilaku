@@ -5,7 +5,7 @@
 | **Domain object** | Any object: a class, a subclass, a record, an implementer of an interface. | your classes |
 | **Behavior** | A capability, written as an interface. | `@Behavior interface Pricing` |
 | **Implementation** | The code of a behavior for one domain class or interface. | `@BehaviorOf(Order.class) class StandardPricing implements Pricing` |
-| **Registry** | Knows which implementation serves which (behavior, domain class) pair, and builds instances. | `BehaviorRegistry` (or the static `Pku`) |
+| **Registry** | Knows which implementation serves which (behavior, domain class) pair, and builds instances. | `BehaviorRegistry` (or the static `Perilaku`) |
 | **Instance provider** | Creates the implementation object. | `InstanceProvider`, `DefaultInstanceProvider`, `CdiInstanceProvider` |
 
 ## Binding

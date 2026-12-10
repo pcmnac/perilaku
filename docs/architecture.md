@@ -9,15 +9,15 @@ flowchart LR
       B[Behavior interfaces]
       I[Implementations<br/>@BehaviorOf]
     end
-    subgraph lib[prilaku]
-      P[Pku<br/>static facade]
+    subgraph lib[perilaku]
+      P[Perilaku<br/>static facade]
       R[BehaviorRegistry]
       M[BehaviorModule<br/>ServiceLoader]
       S[ClasspathScanner<br/>optional: reflections]
       IP[InstanceProvider]
     end
     DEF[DefaultInstanceProvider]
-    CDI[CdiInstanceProvider<br/>prilaku-cdi-provider]
+    CDI[CdiInstanceProvider<br/>perilaku-cdi-provider]
     D --> R
     P --> R
     M -- registers --> R
@@ -42,7 +42,7 @@ classDiagram
       +find(object, behavior) Optional~T~
       +supports(object, behavior) boolean
     }
-    class Pku {
+    class Perilaku {
       +registry() BehaviorRegistry
       +get(object, behavior)
       +register(...)
@@ -59,7 +59,7 @@ classDiagram
       +register(registry)
     }
     class BehaviorException
-    Pku ..> BehaviorRegistry : default instance
+    Perilaku ..> BehaviorRegistry : default instance
     BehaviorRegistry --> InstanceProvider
     InstanceProvider <|.. DefaultInstanceProvider
     BehaviorModule ..> BehaviorRegistry
@@ -85,7 +85,7 @@ sequenceDiagram
 
 ## Design decisions
 
-- **Instance registry, static facade.** State is in `BehaviorRegistry`; `Pku` is only a convenience over one default instance
+- **Instance registry, static facade.** State is in `BehaviorRegistry`; `Perilaku` is only a convenience over one default instance
   ([ADR 0005](adr/0005-instance-based-behavior-registry.md)).
 - **Thread-safe by construction.** Maps are concurrent, registration uses `computeIfAbsent`, field metadata is cached per class.
   Behavior instances are per call, so they need no synchronization.
@@ -96,7 +96,7 @@ sequenceDiagram
 - **Fail loudly.** Missing behaviors and bad registrations raise `BehaviorException` or `IllegalArgumentException` with the
   types involved in the message.
 - **Pluggable creation.** `InstanceProvider` is the only seam to a container. The default is `ServiceLoader`-discovered for
-  `Pku`; a registry takes one in its constructor.
+  `Perilaku`; a registry takes one in its constructor.
 
 ## Not in scope
 

@@ -11,7 +11,7 @@ assertThat(pricing.totalCents()).isEqualTo(2500);
 
 ## Test code that uses behaviors
 
-Give the code under test an isolated `BehaviorRegistry` with a fake, so tests do not touch the global `Pku` state or each other.
+Give the code under test an isolated `BehaviorRegistry` with a fake, so tests do not touch the global `Perilaku` state or each other.
 
 ```java
 BehaviorRegistry registry = new BehaviorRegistry(new DefaultInstanceProvider());
@@ -22,7 +22,7 @@ assertThat(registry.get(new Order(List.of()), Pricing.class).totalCents()).isEqu
 
 `FixedPricing` is a two-line `Pricing` that returns 42 (see `ExamplesTest`).
 
-If your production code calls `Pku` directly, move to injecting a `BehaviorRegistry` (or a function from object to behavior);
+If your production code calls `Perilaku` directly, move to injecting a `BehaviorRegistry` (or a function from object to behavior);
 a static, process-wide registry is the main thing that makes such code hard to test.
 
 ## Test the wiring

@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report vulnerabilities privately through GitHub private vulnerability reporting:
-<https://github.com/pcmnac/prilaku/security/advisories/new>
+<https://github.com/pcmnac/perilaku/security/advisories/new>
 
 Do not open a public issue for a security problem. You will get a reply as soon as the maintainer can look at it.
 

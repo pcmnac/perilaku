@@ -1,17 +1,17 @@
-package com.github.pcmnac.prilaku;
+package com.github.pcmnac.perilaku;
 
-import static com.github.pcmnac.prilaku.Pku.$;
+import static com.github.pcmnac.perilaku.Perilaku.$;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.github.pcmnac.prilaku.Pku.Enhanced;
-import com.github.pcmnac.prilaku.annotation.Behavior;
-import com.github.pcmnac.prilaku.annotation.BehaviorOf;
-import com.github.pcmnac.prilaku.annotation.Domain;
+import com.github.pcmnac.perilaku.Perilaku.Enhanced;
+import com.github.pcmnac.perilaku.annotation.Behavior;
+import com.github.pcmnac.perilaku.annotation.BehaviorOf;
+import com.github.pcmnac.perilaku.annotation.Domain;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-class PkuTest {
+class PerilakuTest {
 
   // domain objects
   public static class Account {
@@ -105,7 +105,7 @@ class PkuTest {
 
   @BeforeAll
   static void registerAnnotatedBehaviors() {
-    Pku.registerAnnotated("com.github.pcmnac.prilaku");
+    Perilaku.registerAnnotated("com.github.pcmnac.perilaku");
   }
 
   private static Account account(Account account, String number, double amount) {
@@ -186,7 +186,7 @@ class PkuTest {
 
   @Test
   void registersAnImplementationExplicitly() {
-    Pku.register(Account.class, Reporter.class, AccountReporter.class);
+    Perilaku.register(Account.class, Reporter.class, AccountReporter.class);
 
     assertThat($(account(new PremiumAccount(), "9", 0)).get(Reporter.class).report())
         .isEqualTo("report 9");
