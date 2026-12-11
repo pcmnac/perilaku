@@ -73,3 +73,4 @@ nav:
       - adr/0008-maven-central-group-id-and-java-17.md
       - adr/0009-relicense-to-mit.md
       - adr/0010-docs-site-on-zensical.md
+      - adr/0011-release-to-maven-central.md

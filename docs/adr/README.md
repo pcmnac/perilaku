@@ -14,6 +14,7 @@ Short records of decisions that shape this repo. Format (MADR-lite): Title, Stat
 | [0008](./0008-maven-central-group-id-and-java-17.md) | io.github.pcmnac group id and a Java 17 baseline |
 | [0009](./0009-relicense-to-mit.md) | Relicense to MIT |
 | [0010](./0010-docs-site-on-zensical.md) | Build the docs site with Zensical |
+| [0011](./0011-release-to-maven-central.md) | Release to Maven Central from a tag, with a manual publish step |
 
 ## Adding one
 Copy the last file, use the next number and a short kebab-case name, set `Status` (`Proposed`, `Accepted`, `Superseded by NNNN`),
