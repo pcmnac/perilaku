@@ -29,3 +29,11 @@ See also [AGENTS.md](./AGENTS.md) and the decisions in [docs/adr](./docs/adr/REA
 ## Documentation
 User docs live in `docs/` and the README. Code samples come from `src/test/java/.../examples/ExamplesTest.java` (regions marked
 `// [start:name]`); edit them there so the build keeps them honest, then update the docs that quote them.
+
+## Releasing (maintainer)
+1. Set the final version in `pom.xml` (no `-SNAPSHOT`), update `CHANGELOG.md`, merge to `main`.
+2. Push a tag that equals the version: `git tag v0.2.0 && git push origin v0.2.0`.
+3. The `release` workflow builds, signs and uploads the bundle to the Central Portal. It does not publish by itself.
+4. Review the deployment at https://central.sonatype.com/publishing/deployments and press **Publish**. A published version cannot be removed.
+
+Required secrets (environment `release`): `CENTRAL_USERNAME`, `CENTRAL_PASSWORD` (Central Portal user token), `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`.
