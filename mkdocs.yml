@@ -7,6 +7,8 @@ edit_uri: edit/main/docs/
 docs_dir: docs
 strict: true
 
+site_dir: _site
+
 theme:
   name: material
   language: en
@@ -70,3 +72,4 @@ nav:
       - adr/0007-rename-to-perilaku.md
       - adr/0008-maven-central-group-id-and-java-17.md
       - adr/0009-relicense-to-mit.md
+      - adr/0010-docs-site-on-zensical.md

@@ -36,10 +36,10 @@ Java 17+ library, Maven, MIT. Not published to Maven Central. Companion: `pcmnac
 - No runtime dependencies in the core; `org.reflections` stays optional.
 
 ## Documentation site
-- `mkdocs.yml` + `docs/` build a MkDocs Material site (`.github/workflows/docs.yml`, published to GitHub Pages from `main`).
+- `mkdocs.yml` + `docs/` build a Zensical site (it reads the Material-style mkdocs.yml; Material for MkDocs reaches end of life 2027-05-05) (`.github/workflows/docs.yml`, published to GitHub Pages from `main`).
 - Python deps are hash-pinned in `requirements-docs.txt` (regenerate with `pip-compile --generate-hashes` from `requirements-docs.in`).
 - Mermaid is fetched by `scripts/fetch-mermaid.sh` (pinned version, integrity-checked) so the site loads no CDN scripts. Local preview:
-  `python -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-docs.txt && ./scripts/fetch-mermaid.sh && .venv/bin/mkdocs serve`.
+  `python -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-docs.txt && ./scripts/fetch-mermaid.sh && .venv/bin/zensical serve`.
 - Node labels in Mermaid flowcharts go in double quotes (an unquoted `@` breaks the parser).
 
 ## Do not
