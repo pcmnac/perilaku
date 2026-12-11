@@ -19,7 +19,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - Behaviors registered for interfaces apply to every implementer, records included.
 - Constructor injection of the domain object; `find`, `supports`, `registerAll`, `BehaviorModule` (`ServiceLoader` registration).
 - `BehaviorException` for missing behaviors and instantiation failures.
-- Documentation site (MkDocs Material), architecture diagrams, tested examples, JMH benchmarks in `benchmarks/`.
+- Documentation site (Zensical, reading mkdocs.yml), architecture diagrams, tested examples, JMH benchmarks in `benchmarks/`.
 
 ### Changed
 - Renamed from *prilaku* to *perilaku*; group id and package `io.github.pcmnac`; Java 17 baseline.

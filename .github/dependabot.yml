@@ -45,7 +45,7 @@ updates:
     labels:
       - 'dependencies'
 
-  # Documentation site tooling (MkDocs); requirements-docs.txt is hash-pinned (pip-compile --generate-hashes).
+  # Documentation site tooling (Zensical); requirements-docs.txt is hash-pinned (pip-compile --generate-hashes).
   - package-ecosystem: 'pip'
     directory: '/'
     schedule:
