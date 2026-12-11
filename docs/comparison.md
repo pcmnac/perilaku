@@ -1,6 +1,6 @@
 # Comparison and when to use it
 
-An honest look. perilaku is a small experiment; sometimes something else is simply better.
+An honest look. perilaku is small and young; sometimes something else is simply better.
 
 ![Anemic model versus behaviors](images/anemic-vs-behaviors.svg)
 
@@ -24,4 +24,4 @@ An honest look. perilaku is a small experiment; sometimes something else is simp
 - a service with a plain method is enough: do not add indirection for one implementation,
 - you need compile-time checking that every domain type has a behavior (perilaku checks at call time),
 - you cannot afford reflection at runtime, or need a framework-grade lifecycle,
-- you need a supported, published library: this one is an experiment.
+- you need a mature library with a long support history: this one is an early 0.x release maintained by one person.

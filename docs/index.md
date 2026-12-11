@@ -6,8 +6,8 @@
 domain class; `registry.get(order, Pricing.class)` returns an instance already bound to that order. The domain object stays the
 subject, and logic stops piling up in services that take it as an argument.
 
-> **Status: experiment.** A design experiment from 2016, kept working, tested and documented. It is not published to Maven
-> Central and has no plans to grow into a framework. Read it, try it, fork it.
+> **Status: early release (0.x).** A small library with a design that dates from 2016, tested and documented, on Maven Central since
+> 0.2.0. The API may still change before 1.0, and it is not meant to grow into a framework.
 
 ![Anemic model versus behaviors](images/anemic-vs-behaviors.svg)
 
@@ -76,13 +76,7 @@ Perilaku puts the rule next to the thing it is about, without making the domain 
 
 ## Install
 
-Not published. Build it and use it from your local Maven repository:
-
-```sh
-git clone https://github.com/pcmnac/perilaku.git
-cd perilaku
-./mvnw -B -ntp install
-```
+On Maven Central:
 
 ```xml
 <dependency>
@@ -92,7 +86,11 @@ cd perilaku
 </dependency>
 ```
 
-Java 17 or newer. Maven is not needed: use the wrapper.
+```groovy
+implementation 'io.github.pcmnac:perilaku:0.2.0'
+```
+
+Java 17 or newer. To build from source use the wrapper: `./mvnw -B -ntp verify`.
 
 ## Documentation
 

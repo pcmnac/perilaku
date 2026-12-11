@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <!-- JMH benchmarks. A separate project on purpose: it is not part of the library build or its CI.
-       Run with ./run.sh (needs perilaku installed: ../mvnw install in the parent directory). -->
+       Run with ./run.sh (needs the parent project built locally: ../mvnw install in the parent directory, so the benchmark runs against your working tree). -->
   <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku-benchmarks</artifactId>
   <version>0.2.0</version>

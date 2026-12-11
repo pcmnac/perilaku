@@ -9,4 +9,4 @@ Do not open a public issue for a security problem. You will get a reply as soon 
 
 ## Supported versions
 
-Only the latest commit on `main` receives fixes. No version has been released to Maven Central.
+Only the latest release (and `main`) receives fixes. Releases are on Maven Central, signed with the key whose fingerprint is `D021C92445F1E122BD1052E6C030A3B914C35FA8`.
