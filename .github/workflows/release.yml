@@ -31,7 +31,7 @@ jobs:
           gpg-passphrase: GPG_PASSPHRASE
       - name: Tag must match the pom version
         run: |
-          v=$(./mvnw -B -ntp -q -DforceStdout help:evaluate -Dexpression=project.version)
+          v=$(sed -n 's:^  <version>\(.*\)</version>$:\1:p' pom.xml | head -1)
           test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != pom version $v"; exit 1; }
       - run: ./mvnw -B -ntp -Prelease deploy
         env:
