@@ -1,8 +1,7 @@
 # Spring Boot
 
 [`perilaku-spring-boot-starter`](https://github.com/pcmnac/perilaku-spring-boot-starter) is a Spring Boot 4 auto-configuration. Add it, mark
-your behaviors with `@BehaviorOf`, and inject a `BehaviorRegistry`. It is not published: install the library and the starter locally
-(see its README).
+your behaviors with `@BehaviorOf`, and inject a `BehaviorRegistry`. Both are on Maven Central (`io.github.pcmnac:perilaku-spring-boot-starter`).
 
 ```java
 @BehaviorOf(Order.class)

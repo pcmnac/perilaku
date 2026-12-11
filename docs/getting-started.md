@@ -1,6 +1,6 @@
 # Getting started
 
-You need Java 17+. perilaku is not on Maven Central, so install it locally first (see the [README](https://github.com/pcmnac/perilaku#install)).
+You need Java 17+. Add `io.github.pcmnac:perilaku:0.2.0` from Maven Central (see the [README](https://github.com/pcmnac/perilaku#install)).
 
 ## 1. A domain class
 

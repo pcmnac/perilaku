@@ -2,7 +2,7 @@
 
 Perilaku: "an attempt to use real OO in layered Java projects". Domain objects get behaviors: an interface annotated `@Behavior`, an
 implementation annotated `@BehaviorOf(DomainClass)`, and `$(domainObject).get(Behavior.class)` returns an instance bound to the object.
-Java 17+ library, Maven, MIT. Not published to Maven Central. Companion: `pcmnac/perilaku-cdi-provider` (depends on this one).
+Java 17+ library, Maven, MIT. Published on Maven Central (`io.github.pcmnac:perilaku`), released by tag (see CONTRIBUTING.md). Companion: `pcmnac/perilaku-cdi-provider` (depends on this one).
 
 ## Layout
 - `src/main/java/io/github/pcmnac/perilaku/BehaviorRegistry.java` thread-safe registry and lookup (one per context); `Perilaku.java` static facade over a default registry (`$` helper, `Enhanced` wrapper); `BehaviorException`.
@@ -17,7 +17,7 @@ Java 17+ library, Maven, MIT. Not published to Maven Central. Companion: `pcmnac
 ## Commands
 - `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
 - `./mvnw spotless:apply` format sources (google-java-format)
-- `./mvnw -B -ntp install` install into the local Maven repository (needed by `perilaku-cdi-provider`)
+- `./mvnw -B -ntp install` install into the local Maven repository
 - Needs JDK 17 or newer (CI runs 17 and 21); use the wrapper, not a system Maven.
 
 ## Conventions

@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow
-[Semantic Versioning](https://semver.org/). Nothing has been published yet, so every version below is a development build.
+[Semantic Versioning](https://semver.org/). 0.2.0 is the first release on Maven Central.
 
 ## [Unreleased]
 

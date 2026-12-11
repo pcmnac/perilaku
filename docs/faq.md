@@ -33,7 +33,7 @@ object's runtime class and its supertypes.
 **GraalVM native image?** Not tested. Reflection (constructors, `@Domain` fields) needs native-image configuration; use
 `registerAll`/modules rather than scanning.
 
-**Why is it not on Maven Central?** It is an experiment and the author does not plan to maintain a release train.
+**Where do I get it?** Maven Central: `io.github.pcmnac:perilaku`. Releases are tagged `vX.Y.Z` and built by the `release` workflow; see CONTRIBUTING.md.
 
 ## Limitations
 
