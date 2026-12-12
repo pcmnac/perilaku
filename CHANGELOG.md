@@ -1,9 +1,13 @@
 # Changelog
 
 All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/); versions follow
-[Semantic Versioning](https://semver.org/). 0.2.0 is the first release on Maven Central.
+[Semantic Versioning](https://semver.org/). 1.0.0 is the first stable release; 0.2.0 was the first on Maven Central.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-12
+
+First stable release. The public API (`Perilaku`, `BehaviorRegistry`, `@Domain`, `@BehaviorOf`, `BehaviorModule`, `InstanceProvider`) is now covered by Semantic Versioning.
 
 ### Changed
 - License: MIT (was Apache 2.0), aligned with the companion projects. Added a Code of Conduct.

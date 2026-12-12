@@ -7,13 +7,13 @@
        Run with ./run.sh (needs the parent project built locally: ../mvnw install in the parent directory, so the benchmark runs against your working tree). -->
   <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku-benchmarks</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
   <packaging>jar</packaging>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
-    <perilaku.version>0.2.0</perilaku.version>
+    <perilaku.version>1.0.0</perilaku.version>
     <jmh.version>1.37</jmh.version>
     <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
     <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>

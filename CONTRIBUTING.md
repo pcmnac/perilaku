@@ -32,7 +32,7 @@ User docs live in `docs/` and the README. Code samples come from `src/test/java/
 
 ## Releasing (maintainer)
 1. Set the final version in `pom.xml` (no `-SNAPSHOT`), update `CHANGELOG.md`, merge to `main`.
-2. Push a tag that equals the version: `git tag v0.2.0 && git push origin v0.2.0`.
+2. Push a tag that equals the version: `git tag v1.0.0 && git push origin v1.0.0`.
 3. The `release` workflow builds, signs and uploads the bundle to the Central Portal. It does not publish by itself.
 4. Review the deployment at https://central.sonatype.com/publishing/deployments and press **Publish**. A published version cannot be removed.
 

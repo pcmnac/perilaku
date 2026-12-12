@@ -6,8 +6,8 @@
 domain class; `registry.get(order, Pricing.class)` returns an instance already bound to that order. The domain object stays the
 subject, and logic stops piling up in services that take it as an argument.
 
-> **Status: early release (0.x).** A small library with a design that dates from 2016, tested and documented, on Maven Central since
-> 0.2.0. The API may still change before 1.0, and it is not meant to grow into a framework.
+> **Status: stable (1.0).** A small library with a design that dates from 2016, tested and documented, on Maven Central. It follows
+> [Semantic Versioning](https://semver.org/) and it is not meant to grow into a framework.
 
 ![Anemic model versus behaviors](images/anemic-vs-behaviors.svg)
 
@@ -82,12 +82,12 @@ On Maven Central:
 <dependency>
   <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
 ```groovy
-implementation 'io.github.pcmnac:perilaku:0.2.0'
+implementation 'io.github.pcmnac:perilaku:1.0.0'
 ```
 
 Java 17 or newer. To build from source use the wrapper: `./mvnw -B -ntp verify`.

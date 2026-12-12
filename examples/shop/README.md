@@ -16,5 +16,5 @@ Run it. The example needs the library in your local Maven repository, so install
 ./mvnw -B -ntp install        # in the repository root
 cd examples/shop
 ../../mvnw -B -ntp verify     # compile and run ShopTest
-java -cp target/classes:$HOME/.m2/repository/io/github/pcmnac/perilaku/0.2.0/perilaku-0.2.0.jar shop.Main
+java -cp target/classes:$HOME/.m2/repository/io/github/pcmnac/perilaku/1.0.0/perilaku-1.0.0.jar shop.Main
 ```
