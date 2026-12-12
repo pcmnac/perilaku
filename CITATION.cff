@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use perilaku, please cite it as below.
+title: perilaku
+type: software
+abstract: Rich domain objects for Java: attach behaviors to domain classes.
+authors:
+  - family-names: Coutinho
+    given-names: Paulo
+repository-code: https://github.com/pcmnac/perilaku
+url: https://pcmnac.github.io/perilaku/
+license: MIT
+version: 1.0.0
+date-released: 2026-12-12
+keywords: [java, domain-driven-design, behaviors]
