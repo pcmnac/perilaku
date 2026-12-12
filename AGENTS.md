@@ -47,3 +47,22 @@ Java 17+ library, Maven, MIT. Published on Maven Central (`io.github.pcmnac:peri
 - Loosen pins, skip the enforcer, Spotless or SpotBugs, or commit secrets or personal data.
 - Publish, tag or release from the workflows, or add deploy jobs.
 - Release or change the version without releasing `perilaku` before `perilaku-cdi-provider`.
+
+## Commit messages and PR titles
+
+Squash merges use the PR title. Style of the dsplay repositories: `<gitmoji> <type>(<scope>): <short imperative message>`, lowercase after
+the colon, no trailing period; the scope is optional. Keep the `Co-Authored-By` line when an agent wrote the commit. Dependabot keeps `⬆️`.
+
+| Gitmoji | Type            | Use for                                                            |
+| ------- | --------------- | ------------------------------------------------------------------ |
+| ✨      | `feat`          | new capability (`feat!` and a `BREAKING CHANGE:` line for a major) |
+| 🐛      | `fix`           | bug fix                                                            |
+| 📝      | `docs`          | documentation, ADRs, examples text                                 |
+| ✅      | `test`          | tests only                                                         |
+| ♻️      | `refactor`      | no behavior change                                                 |
+| 👷      | `ci`            | workflows                                                          |
+| ⬆️      | `chore(deps)`   | dependency updates                                                 |
+| 🔧      | `chore`         | config, tooling, housekeeping                                      |
+| 🔖      | `chore`         | release preparation                                                |
+| 🔥      | `chore`         | removing code or files                                             |
+| 🔒      | `fix(security)` | security fixes                                                     |
