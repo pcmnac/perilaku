@@ -60,6 +60,7 @@ nav:
       - Spring Boot: guides/spring.md
       - CDI: guides/cdi.md
   - Comparison: comparison.md
+  - Use with AI assistants: ai.md
   - FAQ and limitations: faq.md
   - Decisions:
       - adr/README.md

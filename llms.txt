@@ -1,0 +1,22 @@
+# perilaku
+
+> Rich domain objects for layered Java, by attaching behaviors to them. A behavior is an interface annotated `@Behavior`; its implementation is annotated `@BehaviorOf(DomainClass)`; `registry.get(domainObject, Behavior.class)` returns an instance bound to that object. Java 17+, no runtime dependencies, Maven Central `io.github.pcmnac:perilaku`, MIT licensed.
+
+## Documentation
+
+- [Documentation site](https://pcmnac.github.io/perilaku/): the same content as below, with diagrams; `llms-full.txt` there has every page in one file.
+- [README](https://raw.githubusercontent.com/pcmnac/perilaku/main/README.md): install, a 30-second example, why and when.
+- [Agent skill](https://raw.githubusercontent.com/pcmnac/perilaku/main/skills/perilaku/SKILL.md): a compact guide with the rules that are easy to get wrong.
+- [Use with AI assistants](https://raw.githubusercontent.com/pcmnac/perilaku/main/docs/ai.md): rules to paste into a project.
+- [Concepts](https://raw.githubusercontent.com/pcmnac/perilaku/main/docs/concepts.md): domain object, behavior, implementation, registry, resolution order.
+- [Comparison](https://raw.githubusercontent.com/pcmnac/perilaku/main/docs/comparison.md): when to use it and when plain services are better.
+- [FAQ and limitations](https://raw.githubusercontent.com/pcmnac/perilaku/main/docs/faq.md): thread safety, cost of a lookup, what it does not do.
+- [Tested examples](https://raw.githubusercontent.com/pcmnac/perilaku/main/src/test/java/io/github/pcmnac/perilaku/examples/ExamplesTest.java): the code quoted in the docs, compiled and run by CI.
+- [Shop example](https://github.com/pcmnac/perilaku/tree/main/examples/shop): the same domain written with services and with behaviors.
+
+## Project
+
+- [Source](https://github.com/pcmnac/perilaku)
+- [Maven Central](https://central.sonatype.com/artifact/io.github.pcmnac/perilaku)
+- [Changelog](https://raw.githubusercontent.com/pcmnac/perilaku/main/CHANGELOG.md)
+- [Companions](https://github.com/pcmnac/perilaku-cdi-provider): CDI instance provider (also `perilaku-spring-boot-starter`).

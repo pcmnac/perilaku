@@ -111,7 +111,7 @@ The same documentation is published at **https://pcmnac.github.io/perilaku/**.
 | [FAQ and limitations](docs/faq.md) | Thread safety, performance, what it does not do |
 | [Decisions (ADRs)](docs/adr/README.md) | Why the build and the code look the way they do |
 
-For contributors: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) (for coding agents).
+Using an AI assistant? See [Use with AI assistants](docs/ai.md) and the [agent skill](skills/perilaku/SKILL.md). For contributors: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) (for coding agents).
 
 ## The name
 

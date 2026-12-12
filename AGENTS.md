@@ -40,6 +40,7 @@ Java 17+ library, Maven, MIT. Published on Maven Central (`io.github.pcmnac:peri
 - Python deps are hash-pinned in `requirements-docs.txt` (regenerate with `pip-compile --generate-hashes` from `requirements-docs.in`).
 - Mermaid is fetched by `scripts/fetch-mermaid.sh` (pinned version, integrity-checked) so the site loads no CDN scripts. Local preview:
   `python -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-docs.txt && ./scripts/fetch-mermaid.sh && .venv/bin/zensical serve`.
+- After `zensical build`, `python3 scripts/build-ai-files.py` writes `llms.txt`, `llms-full.txt`, `.md` copies and JSON-LD into `_site` (it fails if a nav page is missing). `skills/perilaku/SKILL.md` and the root `llms.txt` are hand-written: update them when the API or the rules change.
 - Node labels in Mermaid flowcharts go in double quotes (an unquoted `@` breaks the parser).
 
 ## Do not
