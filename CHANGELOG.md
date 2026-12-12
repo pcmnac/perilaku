@@ -9,6 +9,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 - License: MIT (was Apache 2.0), aligned with the companion projects. Added a Code of Conduct.
 
 ### Added
+- AI assistant support: an agent skill (`skills/perilaku/SKILL.md`), `llms.txt` (also generated for the site with `llms-full.txt`, Markdown copies of the pages and JSON-LD), a docs page "Use with AI assistants" and Copilot instructions.
 - Spring Boot guide (the starter lives in `perilaku-spring-boot-starter`).
 - Integration test against Hibernate 7 entities and proxies (`integration-tests/jpa`) and a JPA guide, including the base-typed proxy caveat.
 
