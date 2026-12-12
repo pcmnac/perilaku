@@ -7,13 +7,13 @@
        stay out of the library's dependencies. CI builds it after installing the library. -->
   <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku-it-jpa</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
   <packaging>jar</packaging>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
-    <perilaku.version>0.2.0</perilaku.version>
+    <perilaku.version>1.0.0</perilaku.version>
     <hibernate.version>7.4.18.Final</hibernate.version>
     <h2.version>2.5.252</h2.version>
     <junit.version>6.1.3</junit.version>

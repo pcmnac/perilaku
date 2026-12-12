@@ -12,7 +12,7 @@ instance already bound to that order. Java 17+, no runtime dependencies, MIT.
 <dependency>
   <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 

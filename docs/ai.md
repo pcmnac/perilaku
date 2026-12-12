@@ -16,7 +16,7 @@ These are the ways to provide it.
 | `llms-full.txt` | [site root](https://pcmnac.github.io/perilaku/llms-full.txt) | Every page in one file, to paste into a prompt or a context window. |
 | Markdown pages | add `.md` to any page URL | Clean text without the site chrome. |
 | Agent skill | [`skills/perilaku/SKILL.md`](https://github.com/pcmnac/perilaku/blob/main/skills/perilaku/SKILL.md) | Copy it to `.claude/skills/perilaku/` (Claude Code) or point your assistant at it. |
-| Javadoc | `perilaku-0.2.0-javadoc.jar` on Maven Central, in your IDE | Signatures and the rules of each method. |
+| Javadoc | `perilaku-1.0.0-javadoc.jar` on Maven Central, in your IDE | Signatures and the rules of each method. |
 | Tested examples | `ExamplesTest.java` and `examples/shop` | Code that is compiled and run by CI, so it is never out of date. |
 
 ## Rules to paste into your project

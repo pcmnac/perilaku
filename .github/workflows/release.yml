@@ -1,6 +1,6 @@
 name: release
 
-# Uploads a signed release bundle to the Maven Central Portal when a version tag (v0.2.0) is pushed.
+# Uploads a signed release bundle to the Maven Central Portal when a version tag (v1.0.0) is pushed.
 # The upload is NOT published automatically (autoPublish=false in the pom): review the deployment in
 # https://central.sonatype.com/publishing/deployments and press Publish. A published version cannot be removed.
 # Needs the repository secrets CENTRAL_USERNAME and CENTRAL_PASSWORD (Central Portal user token),
