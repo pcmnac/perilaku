@@ -5,6 +5,9 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Added
+- JaCoCo coverage gate in `verify` (line 90%, branch 85%), so coverage cannot drop unnoticed.
+
 ## [1.0.0] - 2026-12-12
 
 First stable release. The public API (`Perilaku`, `BehaviorRegistry`, `@Domain`, `@BehaviorOf`, `BehaviorModule`, `InstanceProvider`) is now covered by Semantic Versioning.
