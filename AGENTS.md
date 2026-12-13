@@ -15,7 +15,7 @@ Java 17+ library, Maven, MIT. Published on Maven Central (`io.github.pcmnac:peri
 - `docs/` user documentation (Mermaid diagrams, `docs/images/*.svg`), `docs/guides/`, `docs/adr/`.
 
 ## Commands
-- `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
+- `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, JaCoCo coverage gate, jar, Spotless check, SpotBugs (what CI runs)
 - `./mvnw spotless:apply` format sources (google-java-format)
 - `./mvnw -B -ntp install` install into the local Maven repository
 - Needs JDK 17 or newer (CI runs 17 and 21); use the wrapper, not a system Maven.
