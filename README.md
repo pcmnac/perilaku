@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/pcmnac/perilaku/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.pcmnac/perilaku)](https://central.sonatype.com/artifact/io.github.pcmnac/perilaku)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/pcmnac/perilaku/badge)](https://scorecard.dev/viewer/?uri=github.com/pcmnac/perilaku)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18095/badge)](https://www.bestpractices.dev/projects/18095)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Java 17+](https://img.shields.io/badge/java-17%2B-blue.svg)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)
